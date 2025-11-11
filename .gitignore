@@ -57,3 +57,66 @@ debug.log
 apks/
 *.apk
 *.apkm
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+temp_*
+*.tmp
+*.bak
+*.swp
+*~.nib
+deployment_report_*.json
+proxy_assignments.json
+
+# Screenshots/Output
+screenshots/debug/*.png
+03_output/*.png
+03_output/*.json
+
+# Config with sensitive data
+config/google_accounts.json
+config/test_*.json
+.env
+
+# Logs
+logs/
+*.log
+debug.log
