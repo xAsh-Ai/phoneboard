@@ -1,0 +1,4 @@
+videoUrl,accountId,comment,replyMode,note
+https://www.youtube.com/watch?v=jNQXAC9IVRw,test_account_1,Historic first video! 📺,comment,First YouTube video test
+https://www.youtube.com/watch?v=kJQP7kiw5Fk,test_account_2,Great music! 🎵,comment,Popular music video test
+https://www.youtube.com/watch?v=9bZkp7q19f0,test_account_3,Classic! 💃,reply_all,Classic viral video test

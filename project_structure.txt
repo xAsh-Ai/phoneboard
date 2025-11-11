@@ -1,0 +1,1016 @@
+?? PATH? ?????.
+?? ?? ??? 2C43-0D9A???.
+C:.
+?  .gitignore
+?  AGENTS.md
+?  all_imports.txt
+?  all_python_files.txt
+?  browser_iptest.png
+?  browser_test.png
+?  browser_test2.png
+?  browser_test_final.png
+?  browser_test_fixed.png
+?  CLAUDE.md
+?  CODEX_CODEBASE_CLEANUP_MISSION.md
+?  CODE_INVENTORY.md
+?  CRUSH.md
+?  DEPENDENCY_GRAPH.md
+?  DEVICE_SETUP_README.md
+?  DUPLICATE_CODE_REPORT.md
+?  final_test.png
+?  flowchart.txt
+?  GUI_README.md
+?  GUI_UPDATE_REQUIRED.md
+?  http_proxy_test.png
+?  IMPLEMENTATION_STATUS.md
+?  IMPROVEMENT_SUMMARY.md
+?  ip.txt
+?  LAIXI_AUTO_INTEGRATION.md
+?  laixi_device_mapper_tool.py
+?  LAIXI_INTEGRATION_GUIDE.md
+?  LAIXI_INTEGRATION_IMPROVEMENTS.md
+?  LAIXI_SOLUTION_SUMMARY.md
+?  laixi_wsapi_demo.zip
+?  main.py
+?  nekobox_debug.png
+?  NEKOBOX_FIX_APPLIED.md
+?  NEKOBOX_FULL_AUTOMATION_COMPLETE.md
+?  NEKOBOX_HYBRID_SOLUTION.md
+?  nekobox_screen.png
+?  nekobox_status.png
+?  nekobox_ui_debug.xml
+?  NEKOBOX_VPN_INTEGRATION_COMPLETE.md
+?  NETWORK_STABILITY_IMPROVEMENTS.md
+?  nul
+?  PhoneBoard.pyw
+?  playstore_youtube.png
+?  professional_network_setup.md
+?  project_structure.txt
+?  proxy4_test.png
+?  proxy_test_1.png
+?  proxy_test_results.json
+?  proxy_test_status.png
+?  proxy_test_status2.png
+?  proxy_type_menu.png
+?  README_NEW.md
+?  REORGANIZATION_PLAN.md
+?  reorganize_codebase.py
+?  requirements.txt
+?  run_gui.py
+?  run_phoneboard.bat
+?  TEST_DIAGNOSIS_REPORT.md
+?  test_laixi_integration.py
+?  test_laixi_list_api.py
+?  test_laixi_websocket.py
+?  test_nekobox_menu.py
+?  test_nekobox_profile.py
+?  test_result.png
+?  test_simple_nekobox.py
+?  UX_FEEDBACK.md
+?  UX_IMPROVEMENTS_PROGRESS.md
+?  verify_nekobox_profile.py
+?  window_dump.xm
+?  YOUTUBE_APK_SOLUTION.md
+?  __init__.py
+?  ???_????1.png
+?  ???_????2.png
+?  
+??.claude
+?      settings.local.json
+?      
+??.clinerules
+?      byterover-rules.md
+?      
+??.crush
+?  ?  .gitignore
+?  ?  crush.db
+?  ?  
+?  ??commands
+?  ??logs
+?          crush.log
+?          
+??.cursor
+?  ??rules
+?          byterover-rules.mdc
+?          notepad.mdc
+?          
+??.mypy_cache
+?  ?  .gitignore
+?  ?  CACHEDIR.TAG
+?  ?  
+?  ??3.13
+?      ?  @plugins_snapshot.json
+?      ?  abc.data.json
+?      ?  abc.meta.json
+?      ?  argparse.data.json
+?      ?  argparse.meta.json
+?      ?  ast.data.json
+?      ?  ast.meta.json
+?      ?  builtins.data.json
+?      ?  builtins.meta.json
+?      ?  bz2.data.json
+?      ?  bz2.meta.json
+?      ?  codecs.data.json
+?      ?  codecs.meta.json
+?      ?  contextlib.data.json
+?      ?  contextlib.meta.json
+?      ?  copyreg.data.json
+?      ?  copyreg.meta.json
+?      ?  dataclasses.data.json
+?      ?  dataclasses.meta.json
+?      ?  datetime.data.json
+?      ?  datetime.meta.json
+?      ?  domain_models.data.json
+?      ?  domain_models.meta.json
+?      ?  enhanced_apk_downloader.data.json
+?      ?  enhanced_apk_downloader.meta.json
+?      ?  enum.data.json
+?      ?  enum.meta.json
+?      ?  functools.data.json
+?      ?  functools.meta.json
+?      ?  genericpath.data.json
+?      ?  genericpath.meta.json
+?      ?  gzip.data.json
+?      ?  gzip.meta.json
+?      ?  hashlib.data.json
+?      ?  hashlib.meta.json
+?      ?  io.data.json
+?      ?  io.meta.json
+?      ?  nekobox_profile_manager.data.json
+?      ?  nekobox_profile_manager.meta.json
+?      ?  notification_system.data.json
+?      ?  notification_system.meta.json
+?      ?  ntpath.data.json
+?      ?  ntpath.meta.json
+?      ?  pathlib.data.json
+?      ?  pathlib.meta.json
+?      ?  phoneboard_manager.data.json
+?      ?  phoneboard_manager.meta.json
+?      ?  ports.data.json
+?      ?  ports.meta.json
+?      ?  posixpath.data.json
+?      ?  posixpath.meta.json
+?      ?  quick_reset_youtube.data.json
+?      ?  quick_reset_youtube.meta.json
+?      ?  re.data.json
+?      ?  re.meta.json
+?      ?  shlex.data.json
+?      ?  shlex.meta.json
+?      ?  shutil.data.json
+?      ?  shutil.meta.json
+?      ?  signal.data.json
+?      ?  signal.meta.json
+?      ?  sre_compile.data.json
+?      ?  sre_compile.meta.json
+?      ?  sre_constants.data.json
+?      ?  sre_constants.meta.json
+?      ?  sre_parse.data.json
+?      ?  sre_parse.meta.json
+?      ?  string.data.json
+?      ?  string.meta.json
+?      ?  subprocess.data.json
+?      ?  subprocess.meta.json
+?      ?  tarfile.data.json
+?      ?  tarfile.meta.json
+?      ?  tempfile.data.json
+?      ?  tempfile.meta.json
+?      ?  threading.data.json
+?      ?  threading.meta.json
+?      ?  time.data.json
+?      ?  time.meta.json
+?      ?  traceback.data.json
+?      ?  traceback.meta.json
+?      ?  types.data.json
+?      ?  types.meta.json
+?      ?  typing.data.json
+?      ?  typing.meta.json
+?      ?  typing_extensions.data.json
+?      ?  typing_extensions.meta.json
+?      ?  unicodedata.data.json
+?      ?  unicodedata.meta.json
+?      ?  warnings.data.json
+?      ?  warnings.meta.json
+?      ?  wifi_auto_connector.data.json
+?      ?  wifi_auto_connector.meta.json
+?      ?  winsound.data.json
+?      ?  winsound.meta.json
+?      ?  youtube_apk_auto_installer.data.json
+?      ?  youtube_apk_auto_installer.meta.json
+?      ?  youtube_apk_manager.data.json
+?      ?  youtube_apk_manager.meta.json
+?      ?  zlib.data.json
+?      ?  zlib.meta.json
+?      ?  _ast.data.json
+?      ?  _ast.meta.json
+?      ?  _blake2.data.json
+?      ?  _blake2.meta.json
+?      ?  _bz2.data.json
+?      ?  _bz2.meta.json
+?      ?  _codecs.data.json
+?      ?  _codecs.meta.json
+?      ?  _collections_abc.data.json
+?      ?  _collections_abc.meta.json
+?      ?  _compression.data.json
+?      ?  _compression.meta.json
+?      ?  _frozen_importlib.data.json
+?      ?  _frozen_importlib.meta.json
+?      ?  _frozen_importlib_external.data.json
+?      ?  _frozen_importlib_external.meta.json
+?      ?  _hashlib.data.json
+?      ?  _hashlib.meta.json
+?      ?  _io.data.json
+?      ?  _io.meta.json
+?      ?  _markupbase.data.json
+?      ?  _markupbase.meta.json
+?      ?  _multibytecodec.data.json
+?      ?  _multibytecodec.meta.json
+?      ?  _sitebuiltins.data.json
+?      ?  _sitebuiltins.meta.json
+?      ?  _thread.data.json
+?      ?  _thread.meta.json
+?      ?  _warnings.data.json
+?      ?  _warnings.meta.json
+?      ?  _winapi.data.json
+?      ?  _winapi.meta.json
+?      ?  __future__.data.json
+?      ?  __future__.meta.json
+?      ?  
+?      ??adapters
+?      ?      app_logger.data.json
+?      ?      app_logger.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??bs4
+?      ?  ?  css.data.json
+?      ?  ?  css.meta.json
+?      ?  ?  dammit.data.json
+?      ?  ?  dammit.meta.json
+?      ?  ?  element.data.json
+?      ?  ?  element.meta.json
+?      ?  ?  exceptions.data.json
+?      ?  ?  exceptions.meta.json
+?      ?  ?  filter.data.json
+?      ?  ?  filter.meta.json
+?      ?  ?  formatter.data.json
+?      ?  ?  formatter.meta.json
+?      ?  ?  _deprecation.data.json
+?      ?  ?  _deprecation.meta.json
+?      ?  ?  _typing.data.json
+?      ?  ?  _typing.meta.json
+?      ?  ?  _warnings.data.json
+?      ?  ?  _warnings.meta.json
+?      ?  ?  __init__.data.json
+?      ?  ?  __init__.meta.json
+?      ?  ?  
+?      ?  ??builder
+?      ?          _html5lib.data.json
+?      ?          _html5lib.meta.json
+?      ?          _htmlparser.data.json
+?      ?          _htmlparser.meta.json
+?      ?          _lxml.data.json
+?      ?          _lxml.meta.json
+?      ?          __init__.data.json
+?      ?          __init__.meta.json
+?      ?          
+?      ??charset_normalizer
+?      ?      api.data.json
+?      ?      api.meta.json
+?      ?      cd.data.json
+?      ?      cd.meta.json
+?      ?      constant.data.json
+?      ?      constant.meta.json
+?      ?      legacy.data.json
+?      ?      legacy.meta.json
+?      ?      md.data.json
+?      ?      md.meta.json
+?      ?      models.data.json
+?      ?      models.meta.json
+?      ?      utils.data.json
+?      ?      utils.meta.json
+?      ?      version.data.json
+?      ?      version.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??collections
+?      ?      abc.data.json
+?      ?      abc.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??email
+?      ?      charset.data.json
+?      ?      charset.meta.json
+?      ?      contentmanager.data.json
+?      ?      contentmanager.meta.json
+?      ?      errors.data.json
+?      ?      errors.meta.json
+?      ?      header.data.json
+?      ?      header.meta.json
+?      ?      message.data.json
+?      ?      message.meta.json
+?      ?      policy.data.json
+?      ?      policy.meta.json
+?      ?      _policybase.data.json
+?      ?      _policybase.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??encodings
+?      ?      aliases.data.json
+?      ?      aliases.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??html
+?      ?      entities.data.json
+?      ?      entities.meta.json
+?      ?      parser.data.json
+?      ?      parser.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??importlib
+?      ?  ?  abc.data.json
+?      ?  ?  abc.meta.json
+?      ?  ?  machinery.data.json
+?      ?  ?  machinery.meta.json
+?      ?  ?  readers.data.json
+?      ?  ?  readers.meta.json
+?      ?  ?  _abc.data.json
+?      ?  ?  _abc.meta.json
+?      ?  ?  _bootstrap.data.json
+?      ?  ?  _bootstrap.meta.json
+?      ?  ?  _bootstrap_external.data.json
+?      ?  ?  _bootstrap_external.meta.json
+?      ?  ?  __init__.data.json
+?      ?  ?  __init__.meta.json
+?      ?  ?  
+?      ?  ??metadata
+?      ?  ?      _meta.data.json
+?      ?  ?      _meta.meta.json
+?      ?  ?      __init__.data.json
+?      ?  ?      __init__.meta.json
+?      ?  ?      
+?      ?  ??resources
+?      ?          abc.data.json
+?      ?          abc.meta.json
+?      ?          _common.data.json
+?      ?          _common.meta.json
+?      ?          _functional.data.json
+?      ?          _functional.meta.json
+?      ?          __init__.data.json
+?      ?          __init__.meta.json
+?      ?          
+?      ??json
+?      ?      decoder.data.json
+?      ?      decoder.meta.json
+?      ?      encoder.data.json
+?      ?      encoder.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??logging
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??os
+?      ?      path.data.json
+?      ?      path.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??phoneboard
+?      ?  ?  connect_devices_to_wifi.data.json
+?      ?  ?  connect_devices_to_wifi.meta.json
+?      ?  ?  smart_recovery_system.data.json
+?      ?  ?  smart_recovery_system.meta.json
+?      ?  ?  __init__.data.json
+?      ?  ?  __init__.meta.json
+?      ?  ?  
+?      ?  ??gui
+?      ?          controllers.data.json
+?      ?          controllers.meta.json
+?      ?          __init__.data.json
+?      ?          __init__.meta.json
+?      ?          
+?      ??soupsieve
+?      ?      css_match.data.json
+?      ?      css_match.meta.json
+?      ?      css_parser.data.json
+?      ?      css_parser.meta.json
+?      ?      css_types.data.json
+?      ?      css_types.meta.json
+?      ?      pretty.data.json
+?      ?      pretty.meta.json
+?      ?      util.data.json
+?      ?      util.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      __meta__.data.json
+?      ?      __meta__.meta.json
+?      ?      
+?      ??sys
+?      ?      _monitoring.data.json
+?      ?      _monitoring.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??urllib
+?      ?      parse.data.json
+?      ?      parse.meta.json
+?      ?      __init__.data.json
+?      ?      __init__.meta.json
+?      ?      
+?      ??xml
+?      ?  ?  __init__.data.json
+?      ?  ?  __init__.meta.json
+?      ?  ?  
+?      ?  ??etree
+?      ?          ElementTree.data.json
+?      ?          ElementTree.meta.json
+?      ?          __init__.data.json
+?      ?          __init__.meta.json
+?      ?          
+?      ??zipfile
+?      ?  ?  __init__.data.json
+?      ?  ?  __init__.meta.json
+?      ?  ?  
+?      ?  ??_path
+?      ?          __init__.data.json
+?      ?          __init__.meta.json
+?      ?          
+?      ??_typeshed
+?              importlib.data.json
+?              importlib.meta.json
+?              __init__.data.json
+?              __init__.meta.json
+?              
+??.playwright-mcp
+?      com-google-android-youtube-18-05-40-1535903168-minAPI26-arm64-v8a-armeabi-v7a-x86-x86-64-nodpi-apkmirror-com.apk
+?      youtube_current_state.png
+?      
+??01_input
+?      working_youtube_tasks.csv
+?      youtube_sample.csv
+?      youtube_sample_backup.csv
+?      youtube_sample_original.csv
+?      youtube_test_tasks.csv
+?      
+??03_output
+?      single_test_98891a424446354950.png
+?      ui_test_988919484344525849.png
+?      ui_test_98891a424446354950.png
+?      ui_test_988954364953444545.png
+?      
+??apks
+?  ?  com.google.android.youtube_18.05.40-1535903168_minAPI26(arm64-v8a,armeabi-v7a,x86,x86_64)(nodpi)_apkmirror.com.apk
+?  ?  com.google.android.youtube_20.43.35-1557650880_4arch_6dpi_25lang_e38dbf8a5aceef8e9bf8a8a7b6978313_apkmirror.com.apkm
+?  ?  NekoBox-1.4.0-arm64-v8a.apk
+?  ?  youtube.apk
+?  ?  youtube_18.05.40.apk
+?  ?  youtube_android9.apk
+?  ?  youtube_older.apk
+?  ?  
+?  ??youtube_extracted
+?      ?  APKM_installer.url
+?      ?  base.apk
+?      ?  icon.png
+?      ?  info.json
+?      ?  split_config.ar.apk
+?      ?  split_config.arm64_v8a.apk
+?      ?  split_config.armeabi_v7a.apk
+?      ?  split_config.de.apk
+?      ?  split_config.en.apk
+?      ?  split_config.es.apk
+?      ?  split_config.et.apk
+?      ?  split_config.fi.apk
+?      ?  split_config.fr.apk
+?      ?  split_config.hdpi.apk
+?      ?  split_config.hi.apk
+?      ?  split_config.hu.apk
+?      ?  split_config.in.apk
+?      ?  split_config.it.apk
+?      ?  split_config.iw.apk
+?      ?  split_config.ja.apk
+?      ?  split_config.ko.apk
+?      ?  split_config.ldpi.apk
+?      ?  split_config.mdpi.apk
+?      ?  split_config.ms.apk
+?      ?  split_config.nl.apk
+?      ?  split_config.pl.apk
+?      ?  split_config.pt.apk
+?      ?  split_config.ru.apk
+?      ?  split_config.sv.apk
+?      ?  split_config.th.apk
+?      ?  split_config.tr.apk
+?      ?  split_config.tvdpi.apk
+?      ?  split_config.uk.apk
+?      ?  split_config.vi.apk
+?      ?  split_config.x86.apk
+?      ?  split_config.x86_64.apk
+?      ?  split_config.xhdpi.apk
+?      ?  split_config.xxhdpi.apk
+?      ?  split_config.zh.apk
+?      ?  
+?      ??META-INF
+?              APKMIRRO.RSA
+?              APKMIRRO.SF
+?              MANIFEST.MF
+?              
+??config
+?      batch_device_config.json
+?      bypass_config.json
+?      fallback_config.json
+?      laixi_device_mapping.json
+?      required_columns.yml
+?      single_device_config.json
+?      __init__.py
+?      
+??gui
+?  ?  controllers.py
+?  ?  controllers_temp.py
+?  ?  device_panel.py
+?  ?  dialogs.py
+?  ?  logs_panel.py
+?  ?  main_window.py
+?  ?  onboarding.py
+?  ?  recovery_panel.py
+?  ?  settings_panel.py
+?  ?  __init__.py
+?  ?  
+?  ??__pycache__
+?          controllers.cpython-311.pyc
+?          controllers.cpython-313.pyc
+?          device_panel.cpython-311.pyc
+?          device_panel.cpython-313.pyc
+?          dialogs.cpython-311.pyc
+?          dialogs.cpython-313.pyc
+?          logs_panel.cpython-311.pyc
+?          logs_panel.cpython-313.pyc
+?          main_window.cpython-311.pyc
+?          main_window.cpython-313.pyc
+?          onboarding.cpython-311.pyc
+?          onboarding.cpython-313.pyc
+?          recovery_panel.cpython-311.pyc
+?          recovery_panel.cpython-313.pyc
+?          settings_panel.cpython-311.pyc
+?          settings_panel.cpython-313.pyc
+?          __init__.cpython-311.pyc
+?          __init__.cpython-313.pyc
+?          
+??laixi_scripts
+?      master_automation.js
+?      network_automation.js
+?      youtube_apk_automation.js
+?      youtube_comment_automation.js
+?      
+??laixi_wsapi_demo
+?  ??laixi_wsapi_demo
+?      ?  ??.txt
+?      ?  
+?      ??C#
+?      ?  ??LaixiWSApiDemo - C#
+?      ?      ?  LaixiWSApiDemo.sln
+?      ?      ?  
+?      ?      ??LaixiWSApiDemo
+?      ?              ApiModel.cs
+?      ?              Form1.cs
+?      ?              Form1.Designer.cs
+?      ?              Form1.resx
+?      ?              JsonHelper.cs
+?      ?              LaixiWSApiDemo.csproj
+?      ?              LaixiWSApiDemo.csproj.user
+?      ?              Program.cs
+?      ?              SocketClient.cs
+?      ?              
+?      ??C++
+?      ?  ?  framework.h
+?      ?  ?  LaixiWSAPIDemo.aps
+?      ?  ?  LaixiWSAPIDemo.rc
+?      ?  ?  Laixi_WS_API_Demo.cpp
+?      ?  ?  Laixi_WS_API_Demo.h
+?      ?  ?  Laixi_WS_API_Demo.sln
+?      ?  ?  Laixi_WS_API_Demo.suo
+?      ?  ?  Laixi_WS_API_Demo.vcxproj
+?      ?  ?  Laixi_WS_API_Demo.vcxproj.filters
+?      ?  ?  Laixi_WS_API_Demo.vcxproj.user
+?      ?  ?  Laixi_WS_API_DemoDlg.cpp
+?      ?  ?  Laixi_WS_API_DemoDlg.h
+?      ?  ?  pch.cpp
+?      ?  ?  pch.h
+?      ?  ?  resource.h
+?      ?  ?  targetver.h
+?      ?  ?  
+?      ?  ??res
+?      ?          LaixiWSAPIDemo.rc2
+?      ?          Laixi_WS_API_Demo.ico
+?      ?          
+?      ??e???
+?      ?      demo.e
+?      ?      ????[v11.1.5].ec
+?      ?      
+?      ??Html
+?      ?  ??html
+?      ?          wsapi.js
+?      ?          wsapi_demo.html
+?      ?          
+?      ??Lua
+?      ?  ??lua
+?      ?      ?  laixi.lua
+?      ?      ?  wsapi.lua
+?      ?      ?  
+?      ?      ??lua-websockets
+?      ?          ?  .gitignore
+?      ?          ?  .luacov
+?      ?          ?  .travis.yml
+?      ?          ?  API.md
+?      ?          ?  COPYRIGHT
+?      ?          ?  Dockerfile
+?      ?          ?  echows.js
+?      ?          ?  lua-websockets.rockspec
+?      ?          ?  ludent.sh
+?      ?          ?  minify.sh
+?      ?          ?  publish
+?      ?          ?  README.md
+?      ?          ?  squishy
+?      ?          ?  test.sh
+?      ?          ?  
+?      ?          ??examples
+?      ?          ?      echo-client-ev.lua
+?      ?          ?      echo-server-copas.lua
+?      ?          ?      echo-server-ev.lua
+?      ?          ?      
+?      ?          ??perf
+?      ?          ?      encode_perf.lua
+?      ?          ?      
+?      ?          ??rockspecs
+?      ?          ?      lua-websockets-scm-1.rockspec
+?      ?          ?      
+?      ?          ??spec
+?      ?          ?      client_ev_spec.lua
+?      ?          ?      client_spec.lua
+?      ?          ?      ev_common_spec.lua
+?      ?          ?      frame_spec.lua
+?      ?          ?      handshake_spec.lua
+?      ?          ?      server_copas_spec.lua
+?      ?          ?      server_ev_spec.lua
+?      ?          ?      tools_spec.lua
+?      ?          ?      
+?      ?          ??src
+?      ?          ?  ?  websocket.lua
+?      ?          ?  ?  
+?      ?          ?  ??websocket
+?      ?          ?          bit.lua
+?      ?          ?          client.lua
+?      ?          ?          client_copas.lua
+?      ?          ?          client_ev.lua
+?      ?          ?          client_sync.lua
+?      ?          ?          ev_common.lua
+?      ?          ?          frame.lua
+?      ?          ?          handshake.lua
+?      ?          ?          server.lua
+?      ?          ?          server_copas.lua
+?      ?          ?          server_ev.lua
+?      ?          ?          sync.lua
+?      ?          ?          tools.lua
+?      ?          ?          
+?      ?          ??test-server
+?      ?                  favicon.ico
+?      ?                  index.html
+?      ?                  test-server-copas.lua
+?      ?                  test-server-ev.lua
+?      ?                  test-ws.js
+?      ?                  
+?      ??Node
+?      ?  ??node
+?      ?      ?  laixi.js
+?      ?      ?  package.json
+?      ?      ?  wsapi.js
+?      ?      ?  yarn.lock
+?      ?      ?  
+?      ?      ??node_modules
+?      ?          ?  .yarn-integrity
+?      ?          ?  
+?      ?          ??ws
+?      ?              ?  browser.js
+?      ?              ?  index.js
+?      ?              ?  LICENSE
+?      ?              ?  package.json
+?      ?              ?  README.md
+?      ?              ?  wrapper.mjs
+?      ?              ?  
+?      ?              ??lib
+?      ?                      buffer-util.js
+?      ?                      constants.js
+?      ?                      event-target.js
+?      ?                      extension.js
+?      ?                      limiter.js
+?      ?                      permessage-deflate.js
+?      ?                      receiver.js
+?      ?                      sender.js
+?      ?                      stream.js
+?      ?                      subprotocol.js
+?      ?                      validation.js
+?      ?                      websocket-server.js
+?      ?                      websocket.js
+?      ?                      
+?      ??Python
+?          ??python
+?                  laixi.py
+?                  wsapi.py
+?                  
+??screenshots
+?  ?  nekobox_submenu.png
+?  ?  nekobox_ui.png
+?  ?  screenshot_988919484344525849_1758247829.png
+?  ?  screenshot_988919484344525849_1758248374.png
+?  ?  screenshot_988919484344525849_1758249509.png
+?  ?  screenshot_988919484344525849_1758254885.png
+?  ?  screenshot_98891a424446354950_1758247830.png
+?  ?  screenshot_98891a424446354950_1758248374.png
+?  ?  screenshot_98891a424446354950_1758249510.png
+?  ?  screenshot_98891a424446354950_1758254886.png
+?  ?  screenshot_988954364953444545_1758247830.png
+?  ?  screenshot_988954364953444545_1758248375.png
+?  ?  screenshot_988954364953444545_1758249511.png
+?  ?  screenshot_988954364953444545_1758254886.png
+?  ?  screenshot_98895a375353353938_1758247831.png
+?  ?  screenshot_98895a375353353938_1758248376.png
+?  ?  screenshot_98895a375353353938_1758249511.png
+?  ?  screenshot_98895a45475043504e_1758247832.png
+?  ?  screenshot_98895a45475043504e_1758248376.png
+?  ?  screenshot_98895a45475043504e_1758249512.png
+?  ?  screenshot_98895a45554b325652_1758247833.png
+?  ?  screenshot_98895a45554b325652_1758248377.png
+?  ?  screenshot_98895a45554b325652_1758249513.png
+?  ?  screenshot_98895a463343344756_1758247833.png
+?  ?  screenshot_98895a463343344756_1758248378.png
+?  ?  screenshot_98895a463343344756_1758249514.png
+?  ?  screenshot_98896a33495647535a_1758247834.png
+?  ?  screenshot_98896a33495647535a_1758248379.png
+?  ?  screenshot_98896a33495647535a_1758249514.png
+?  ?  screenshot_98899a44503039374d_1758247835.png
+?  ?  screenshot_98899a44503039374d_1758248379.png
+?  ?  screenshot_98899a44503039374d_1758249515.png
+?  ?  screenshot_9889db45464e485044_1758247836.png
+?  ?  screenshot_9889db45464e485044_1758248380.png
+?  ?  screenshot_9889db45464e485044_1758249516.png
+?  ?  screenshot_988a1b325757493438_1758247836.png
+?  ?  screenshot_988a1b325757493438_1758248381.png
+?  ?  screenshot_988a1b325757493438_1758249516.png
+?  ?  screenshot_988a1b33474d505058_1758247837.png
+?  ?  screenshot_988a1b33474d505058_1758248381.png
+?  ?  screenshot_988a1b33474d505058_1758249517.png
+?  ?  screenshot_988b19394652323039_1758247838.png
+?  ?  screenshot_988b19394652323039_1758248382.png
+?  ?  screenshot_988b19394652323039_1758249518.png
+?  ?  screenshot_988b5a305a48415330_1758247839.png
+?  ?  screenshot_988b5a305a48415330_1758248383.png
+?  ?  screenshot_988b5a305a48415330_1758249519.png
+?  ?  screenshot_988b5a364e3737435a_1758247839.png
+?  ?  screenshot_988b5a364e3737435a_1758248384.png
+?  ?  screenshot_988b5a364e3737435a_1758249519.png
+?  ?  screenshot_988b5c353651394242_1758247840.png
+?  ?  screenshot_988b5c353651394242_1758248384.png
+?  ?  screenshot_988b5c353651394242_1758249520.png
+?  ?  test_DEVICE-1_1758247429.txt
+?  ?  test_DEVICE-1_1758248416.txt
+?  ?  test_DEVICE-1_1758249578.txt
+?  ?  test_DEVICE-1_1758256153.txt
+?  ?  test_DEVICE-1_1758525870.txt
+?  ?  test_DEVICE-1_1759123216.txt
+?  ?  test_DEVICE-2_1758247429.txt
+?  ?  test_DEVICE-2_1758248416.txt
+?  ?  test_DEVICE-2_1758249578.txt
+?  ?  test_DEVICE-2_1758256153.txt
+?  ?  test_DEVICE-2_1758525870.txt
+?  ?  test_DEVICE-2_1759123216.txt
+?  ?  test_DEVICE-3_1758247429.txt
+?  ?  test_DEVICE-3_1758248416.txt
+?  ?  test_DEVICE-3_1758249578.txt
+?  ?  test_DEVICE-3_1758256153.txt
+?  ?  test_DEVICE-3_1758525870.txt
+?  ?  test_DEVICE-3_1759123216.txt
+?  ?  test_VIRTUAL_PIXEL_6_1758247288.txt
+?  ?  test_VIRTUAL_PIXEL_6_1758247335.txt
+?  ?  test_VIRTUAL_SAMSUNG_S21_1758247288.txt
+?  ?  test_VIRTUAL_SAMSUNG_S21_1758247335.txt
+?  ?  test_VIRTUAL_XIAOMI_12_1758247288.txt
+?  ?  test_VIRTUAL_XIAOMI_12_1758247335.txt
+?  ?  ui_dump_988919484344525849.xml
+?  ?  ui_dump_98891a424446354950.xml
+?  ?  ui_dump_988954364953444545.xml
+?  ?  youtube_launch.png
+?  ?  
+?  ??init
+?          98891948_20251029_091500.png
+?          98891948_20251029_091538.png
+?          
+??src
+?  ?  domain_models.py
+?  ?  ports.py
+?  ?  __init__.py
+?  ?  
+?  ??adapters
+?  ?  ?  app_logger.py
+?  ?  ?  gui_cli.py
+?  ?  ?  gui_tk.py
+?  ?  ?  task_api_client_local.py
+?  ?  ?  __init__.py
+?  ?  ?  
+?  ?  ??__pycache__
+?  ?          app_logger.cpython-311.pyc
+?  ?          app_logger.cpython-313.pyc
+?  ?          task_api_client_local.cpython-311.pyc
+?  ?          __init__.cpython-311.pyc
+?  ?          __init__.cpython-313.pyc
+?  ?          
+?  ??core
+?  ?      advanced_executors.py
+?  ?      batching.py
+?  ?      device_agent.py
+?  ?      dispatcher.py
+?  ?      executors.py
+?  ?      mapping_join.py
+?  ?      orchestrator.py
+?  ?      preprocess.py
+?  ?      reporting_ops.py
+?  ?      __init__.py
+?  ?      
+?  ??device
+?  ?      check_phoneboard_status.py
+?  ?      phoneboard_manager.py
+?  ?      __init__.py
+?  ?      
+?  ??laixi
+?  ?  ?  install_laixi_app.py
+?  ?  ?  laixi_api_client.py
+?  ?  ?  laixi_automation_bridge.py
+?  ?  ?  laixi_device_mapper.py
+?  ?  ?  laixi_phoneboard_solution.py
+?  ?  ?  laixi_websocket_client.py
+?  ?  ?  __init__.py
+?  ?  ?  
+?  ?  ??__pycache__
+?  ?          laixi_api_client.cpython-311.pyc
+?  ?          laixi_api_client.cpython-313.pyc
+?  ?          laixi_device_mapper.cpython-311.pyc
+?  ?          laixi_device_mapper.cpython-313.pyc
+?  ?          laixi_websocket_client.cpython-311.pyc
+?  ?          laixi_websocket_client.cpython-313.pyc
+?  ?          __init__.cpython-311.pyc
+?  ?          __init__.cpython-313.pyc
+?  ?          
+?  ??models
+?  ?      policies.py
+?  ?      __init__.py
+?  ?      
+?  ??nekobox
+?  ?  ?  hybrid_nekobox_profile_creator.py
+?  ?  ?  install_nekobox_all_devices.py
+?  ?  ?  nekobox_downloader.py
+?  ?  ?  nekobox_launcher.py
+?  ?  ?  nekobox_profile_manager.py
+?  ?  ?  nekobox_vpn_controller.py
+?  ?  ?  proxy_pool_manager.py
+?  ?  ?  __init__.py
+?  ?  ?  
+?  ?  ??_deprecated
+?  ?  ?      simple_nekobox_profile_creator.py
+?  ?  ?      __init__.py
+?  ?  ?      
+?  ?  ??__pycache__
+?  ?          hybrid_nekobox_profile_creator.cpython-313.pyc
+?  ?          nekobox_profile_manager.cpython-313.pyc
+?  ?          nekobox_vpn_controller.cpython-311.pyc
+?  ?          nekobox_vpn_controller.cpython-313.pyc
+?  ?          proxy_pool_manager.cpython-311.pyc
+?  ?          proxy_pool_manager.cpython-313.pyc
+?  ?          simple_nekobox_profile_creator.cpython-313.pyc
+?  ?          __init__.cpython-311.pyc
+?  ?          __init__.cpython-313.pyc
+?  ?          
+?  ??network
+?  ?      connect_devices_to_wifi.py
+?  ?      ethernet_sharing_manager.py
+?  ?      network_connection_manager.py
+?  ?      network_solutions.py
+?  ?      no_wifi_network_solution.py
+?  ?      static_ip_configurator.py
+?  ?      wifi_auto_connector.py
+?  ?      wifi_auto_connector_improved.py
+?  ?      __init__.py
+?  ?      
+?  ??recovery
+?  ?      factory_reset_automation.py
+?  ?      google_ban_recovery.py
+?  ?      notification_system.py
+?  ?      quick_reset_youtube.py
+?  ?      smart_recovery_system.py
+?  ?      __init__.py
+?  ?      
+?  ??setup
+?  ?      batch_device_setup.py
+?  ?      single_device_setup.py
+?  ?      __init__.py
+?  ?      
+?  ??utils
+?  ?      fix_video_availability.py
+?  ?      remove_emojis.py
+?  ?      simple_proxy.py
+?  ?      __init__.py
+?  ?      
+?  ??youtube
+?  ?      download_youtube_apk_manual.py
+?  ?      enhanced_apk_downloader.py
+?  ?      install_youtube_all_devices.py
+?  ?      install_youtube_simple.py
+?  ?      youtube_apk_auto_installer.py
+?  ?      youtube_apk_manager.py
+?  ?      youtube_apk_version_downloader.py
+?  ?      youtube_automation_comparison.py
+?  ?      youtube_task_creator.py
+?  ?      __init__.py
+?  ?      
+?  ??__pycache__
+?          domain_models.cpython-311.pyc
+?          domain_models.cpython-313.pyc
+?          ports.cpython-311.pyc
+?          ports.cpython-313.pyc
+?          
+??tests
+?  ?  __init__.py
+?  ?  
+?  ??core
+?  ?      test_phase2.py
+?  ?      test_phoneboard.py
+?  ?      test_single_device.py
+?  ?      __init__.py
+?  ?      
+?  ??laixi
+?  ?      direct_script_test.py
+?  ?      __init__.py
+?  ?      
+?  ??nekobox
+?  ?      nekobox_integration_test.py
+?  ?      test_all_proxies.py
+?  ?      test_nekobox_profile_creation.py
+?  ?      test_nekobox_proxy_improved.py
+?  ?      test_nekobox_quick.py
+?  ?      test_proxy_properly.py
+?  ?      __init__.py
+?  ?      
+?  ??network
+?  ?      diagnose_wifi_issue.py
+?  ?      test_wifi_connection_fixed.py
+?  ?      __init__.py
+?  ?      
+?  ??setup
+?  ?      test_batch_device_setup.py
+?  ?      test_device_initialization.py
+?  ?      test_single_device_setup.py
+?  ?      __init__.py
+?  ?      
+?  ??youtube
+?          test_auto_youtube_install.py
+?          test_complete_auto_youtube.py
+?          test_real_devices_ui_detection.py
+?          test_youtube_apk_flow.py
+?          test_youtube_automation.py
+?          __init__.py
+?          
+??tools
+?  ??debug
+?  ?      debug_laixi_api.py
+?  ?      debug_nekobox_ui.py
+?  ?      
+?  ??device
+?          check_device_resolution.py
+?          check_installed_apps.py
+?          
+??__pycache__
+        advanced_executors.cpython-311.pyc
+        batching.cpython-311.pyc
+        check_phoneboard_status.cpython-311.pyc
+        device_agent.cpython-311.pyc
+        dispatcher.cpython-311.pyc
+        domain_models.cpython-311.pyc
+        enhanced_apk_downloader.cpython-311.pyc
+        executors.cpython-311.pyc
+        laixi_automation_bridge.cpython-311.pyc
+        main.cpython-311.pyc
+        mapping_join.cpython-311.pyc
+        nekobox_profile_manager.cpython-311.pyc
+        nekobox_vpn_controller.cpython-311.pyc
+        orchestrator.cpython-311.pyc
+        phoneboard_manager.cpython-311.pyc
+        policies.cpython-311.pyc
+        ports.cpython-311.pyc
+        preprocess.cpython-311.pyc
+        reporting_ops.cpython-311.pyc
+        wifi_auto_connector.cpython-311.pyc
+        youtube_apk_auto_installer.cpython-311.pyc
+        youtube_apk_manager.cpython-311.pyc
+        

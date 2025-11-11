@@ -1,0 +1,63 @@
+{
+  "proxy_profiles": [
+    {
+      "name": "Proxy_1",
+      "proxy_type": "socks",
+      "server": "211.254.26.175",
+      "port": 5075,
+      "username": "nicegolf",
+      "password": "1234"
+    },
+    {
+      "name": "Proxy_2",
+      "proxy_type": "socks",
+      "server": "211.254.24.120",
+      "port": 4020,
+      "username": "nicegolf",
+      "password": "1234"
+    }
+  ],
+  "execution_mode": "parallel",
+  "max_parallel_workers": 16,
+  "stagger_delay_seconds": 2,
+  "wifi_settings": {
+    "preferred_ssids": ["AndroidAP", "WiFi", "Guest", "Public", "Free"],
+    "connection_timeout": 30,
+    "verify_internet": true
+  },
+  "nekobox_settings": {
+    "apk_url": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/download/1.4.0/NekoBox-1.4.0-arm64-v8a.apk",
+    "package_name": "moe.nb4a",
+    "main_activity": "io.nekohasekai.sagernet.ui.MainActivity"
+  },
+  "youtube_settings": {
+    "package_name": "com.google.android.youtube",
+    "skip_login": true,
+    "allow_permissions": true
+  },
+  "timeouts": {
+    "device_init": 10,
+    "wifi_connect": 30,
+    "nekobox_install": 60,
+    "nekobox_profile_config": 90,
+    "nekobox_vpn_connect": 30,
+    "youtube_install": 90,
+    "youtube_setup": 30,
+    "verification": 15
+  },
+  "retry": {
+    "retry_failed_devices": true,
+    "max_retry_attempts": 2,
+    "max_attempts": 3,
+    "backoff_seconds": 5
+  },
+  "logging": {
+    "level": "INFO",
+    "save_screenshots": false,
+    "screenshot_dir": "./screenshots/batch_device_setup"
+  },
+  "load_balancing": {
+    "proxy_assignment": "round_robin",
+    "consider_device_index": true
+  }
+}

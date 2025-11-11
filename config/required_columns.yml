@@ -1,0 +1,38 @@
+# 작업 파일 스키마 정의
+# PhoneBoard Task Management - Required Columns Schema
+
+required_columns:
+  - videoUrl      # YouTube 동영상 URL (예: https://youtu.be/VIDEO_ID)
+  - accountId     # 계정 ID
+  - comment       # 댓글 내용
+  - replyMode     # 응답 모드 (reply_all, reply_target, comment 등)
+  - note          # 비고 (선택사항)
+
+# 컬럼 타입 정의
+column_types:
+  videoUrl: string
+  accountId: string
+  comment: string
+  replyMode: string
+  note: string
+
+# 유효성 검증 규칙
+validation_rules:
+  videoUrl:
+    - not_empty: true
+    - pattern: "(youtu\\.be|youtube\\.com/watch)"  # YouTube URL 패턴 확인
+  accountId:
+    - not_empty: true
+  comment:
+    - not_empty: true
+    - max_length: 10000  # YouTube 댓글 최대 길이
+  replyMode:
+    - not_empty: true
+    - allowed_values: ["comment", "reply_all", "reply_target"]
+  note:
+    - required: false  # 선택 필드
+
+# 추가 검증
+additional_checks:
+  - unique_combination: ["videoUrl", "accountId", "comment"]  # 중복 방지
+  - row_limit: 10000  # 파일당 최대 행 수

@@ -1,0 +1,46 @@
+{
+  "accounts": [
+    {
+      "email": "test1@gmail.com",
+      "password": "password1",
+      "recovery_email": null,
+      "phone": null,
+      "device_id": null,
+      "notes": null,
+      "status": "available",
+      "blacklist_reason": null,
+      "blacklist_timestamp": null,
+      "last_used_device": "device_001",
+      "locked_by_thread": null,
+      "lock_timestamp": null
+    },
+    {
+      "email": "test2@gmail.com",
+      "password": "password2",
+      "recovery_email": null,
+      "phone": null,
+      "device_id": null,
+      "notes": null,
+      "status": "blacklisted",
+      "blacklist_reason": "2FA_SMS_CODE",
+      "blacklist_timestamp": "2025-11-04T18:59:41.438857",
+      "last_used_device": "device_002",
+      "locked_by_thread": null,
+      "lock_timestamp": null
+    },
+    {
+      "email": "test3@gmail.com",
+      "password": "password3",
+      "recovery_email": null,
+      "phone": null,
+      "device_id": null,
+      "notes": null,
+      "status": "available",
+      "blacklist_reason": null,
+      "blacklist_timestamp": null,
+      "last_used_device": null,
+      "locked_by_thread": null,
+      "lock_timestamp": null
+    }
+  ]
+}

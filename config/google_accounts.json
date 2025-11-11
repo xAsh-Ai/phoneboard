@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Google Accounts Configuration for YouTube Automation",
+  "description": "Google account credentials with account rotation and 2FA blacklist support",
+  "version": "2.0.0",
+  "accounts": [
+    {
+      "id": "account_001",
+      "email": "hathithanhnhan475@gmail.com",
+      "password": "hv34QSj1miXt11F",
+      "recovery_email": null,
+      "phone": null,
+      "device_id": "988b19394652323039",
+      "notes": "테스트용 계정 (끝자리 3039)",
+      "status": "available",
+      "blacklist_reason": null,
+      "blacklist_timestamp": null,
+      "last_used_device": null,
+      "locked_by_thread": null,
+      "lock_timestamp": null,
+      "created_at": "2025-11-03T12:00:00Z",
+      "updated_at": "2025-11-04T10:00:00Z"
+    }
+  ],
+  "settings": {
+    "auto_retry_on_failure": true,
+    "max_retry_attempts": 3,
+    "retry_delay_seconds": 5,
+    "screenshot_on_error": true,
+    "log_level": "INFO",
+    "login_flow": "natural",
+    "entry_point": "www.google.com",
+    "account_rotation_enabled": true,
+    "auto_blacklist_on_2fa": true,
+    "stale_lock_timeout_seconds": 300
+  },
+  "blacklist_history": [],
+  "login_history": []
+}

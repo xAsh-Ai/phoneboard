@@ -1,0 +1,377 @@
+{
+  "version": "version_1",
+  "description": "NekoBox Version 1 - SOCKS 프로필 생성 워크플로우",
+  "device_info": {
+    "device_id": "sample_device",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    }
+  },
+  "workflow": [
+    {
+      "step": 1,
+      "name": "open_menu",
+      "description": "우측 상단 메뉴 버튼 클릭",
+
+      "pre_verification": {
+        "required_elements": [
+          {"resource_id": "moe.nb4a:id/fab"},
+          {"resource_id": "moe.nb4a:id/group_pager"}
+        ],
+        "forbidden_elements": ["android:id/alertTitle"]
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "content_desc": "更多选项"
+        },
+        "fallback_selectors": [
+          {"content_desc": "More options"},
+          {"resource_id": "moe.nb4a:id/action_misc"}
+        ],
+        "expected_coords": {"x": 0.935, "y": 0.095},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 1500,
+        "success_conditions": [
+          {"type": "element_exists", "text": "添加服务器配置"},
+          {"type": "element_exists", "text": "Add server configuration"},
+          {"type": "screen_changed", "min_percent": 10}
+        ],
+        "failure_conditions": [
+          {"type": "element_exists", "text": "Error"},
+          {"type": "element_exists", "resource_id": "android:id/alertTitle"}
+        ]
+      },
+
+      "recovery": {
+        "max_retries": 2,
+        "strategy": "back_and_retry",
+        "fallback": "restart_app"
+      }
+    },
+
+    {
+      "step": 2,
+      "name": "select_add_server",
+      "description": "서버 구성 추가 메뉴 선택",
+
+      "pre_verification": {
+        "required_elements": [
+          {"text": "添加服务器配置"}
+        ],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "text": "添加服务器配置"
+        },
+        "fallback_selectors": [
+          {"text": "Add server configuration"},
+          {"text": "Add Server"}
+        ],
+        "expected_coords": {"x": 0.618, "y": 0.109},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 2000,
+        "success_conditions": [
+          {"type": "element_exists", "text": "手动输入"},
+          {"type": "element_exists", "text": "Manual input"},
+          {"type": "element_exists", "text": "SOCKS"},
+          {"type": "screen_changed", "min_percent": 20}
+        ],
+        "failure_conditions": [
+          {"type": "element_exists", "text": "Error"}
+        ]
+      },
+
+      "recovery": {
+        "max_retries": 2,
+        "strategy": "back_and_retry"
+      }
+    },
+
+    {
+      "step": 3,
+      "name": "select_manual_input",
+      "description": "Manual Input 선택",
+
+      "pre_verification": {
+        "required_elements": [
+          {"text": "手动输入"}
+        ],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "text": "手动输入"
+        },
+        "fallback_selectors": [
+          {"text": "Manual input"},
+          {"text": "Manual Input"}
+        ],
+        "expected_coords": {"x": 0.631, "y": 0.459},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 2000,
+        "success_conditions": [
+          {"type": "element_exists", "text": "SOCKS"},
+          {"type": "element_exists", "text": "HTTP"},
+          {"type": "screen_changed", "min_percent": 15}
+        ],
+        "failure_conditions": []
+      },
+
+      "recovery": {
+        "max_retries": 2,
+        "strategy": "back_and_retry"
+      }
+    },
+
+    {
+      "step": 4,
+      "name": "select_socks",
+      "description": "SOCKS 프로토콜 선택",
+
+      "pre_verification": {
+        "required_elements": [
+          {"text": "SOCKS"},
+          {"text": "HTTP"}
+        ],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "text": "SOCKS"
+        },
+        "fallback_selectors": [
+          {"text": "Socks"}
+        ],
+        "expected_coords": {"x": 0.5, "y": 0.338},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 2000,
+        "success_conditions": [
+          {"type": "element_exists", "text": "Server"},
+          {"type": "element_exists", "text": "Port"},
+          {"type": "screen_changed", "min_percent": 20}
+        ],
+        "failure_conditions": []
+      },
+
+      "recovery": {
+        "max_retries": 2,
+        "strategy": "back_and_retry"
+      }
+    },
+
+    {
+      "step": 5,
+      "name": "input_server",
+      "description": "서버 주소 입력",
+
+      "pre_verification": {
+        "required_elements": [
+          {"text": "Server"}
+        ],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "resource_id": "moe.nb4a:id/server_address"
+        },
+        "fallback_selectors": [
+          {"text": "Server"},
+          {"class": "android.widget.EditText", "index": 0}
+        ],
+        "expected_coords": {"x": 0.5, "y": 0.208},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 1000,
+        "success_conditions": [
+          {"type": "element_exists", "resource_id": "moe.nb4a:id/server_address"}
+        ],
+        "failure_conditions": []
+      },
+
+      "input_required": true,
+      "input_type": "server",
+
+      "recovery": {
+        "max_retries": 1,
+        "strategy": "back_and_retry"
+      }
+    },
+
+    {
+      "step": 6,
+      "name": "input_port",
+      "description": "포트 번호 입력",
+
+      "pre_verification": {
+        "required_elements": [
+          {"text": "Port"}
+        ],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "resource_id": "moe.nb4a:id/server_port"
+        },
+        "fallback_selectors": [
+          {"text": "Port"},
+          {"class": "android.widget.EditText", "index": 1}
+        ],
+        "expected_coords": {"x": 0.5, "y": 0.260},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 1000,
+        "success_conditions": [
+          {"type": "element_exists", "resource_id": "moe.nb4a:id/server_port"}
+        ],
+        "failure_conditions": []
+      },
+
+      "input_required": true,
+      "input_type": "port",
+
+      "recovery": {
+        "max_retries": 1,
+        "strategy": "back_and_retry"
+      }
+    },
+
+    {
+      "step": 7,
+      "name": "input_username",
+      "description": "사용자명 입력 (선택사항)",
+
+      "pre_verification": {
+        "required_elements": [],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "resource_id": "moe.nb4a:id/username"
+        },
+        "fallback_selectors": [
+          {"text": "Username"},
+          {"text": "User"}
+        ],
+        "expected_coords": {"x": 0.5, "y": 0.312},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 1000,
+        "success_conditions": [],
+        "failure_conditions": []
+      },
+
+      "input_required": true,
+      "input_type": "username",
+
+      "recovery": {
+        "max_retries": 1,
+        "strategy": "back_and_retry"
+      }
+    },
+
+    {
+      "step": 8,
+      "name": "input_password",
+      "description": "비밀번호 입력 (선택사항)",
+
+      "pre_verification": {
+        "required_elements": [],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "resource_id": "moe.nb4a:id/password"
+        },
+        "fallback_selectors": [
+          {"text": "Password"},
+          {"text": "Pass"}
+        ],
+        "expected_coords": {"x": 0.5, "y": 0.364},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 1000,
+        "success_conditions": [],
+        "failure_conditions": []
+      },
+
+      "input_required": true,
+      "input_type": "password",
+
+      "recovery": {
+        "max_retries": 1,
+        "strategy": "back_and_retry"
+      }
+    },
+
+    {
+      "step": 9,
+      "name": "save_profile",
+      "description": "프로필 저장",
+
+      "pre_verification": {
+        "required_elements": [],
+        "forbidden_elements": []
+      },
+
+      "click_target": {
+        "primary_selector": {
+          "text": "OK"
+        },
+        "fallback_selectors": [
+          {"text": "确定"},
+          {"text": "Save"},
+          {"content_desc": "OK"}
+        ],
+        "expected_coords": {"x": 0.75, "y": 0.9},
+        "tolerance": 50
+      },
+
+      "post_verification": {
+        "wait_ms": 2000,
+        "success_conditions": [
+          {"type": "element_exists", "resource_id": "moe.nb4a:id/fab"},
+          {"type": "screen_changed", "min_percent": 20}
+        ],
+        "failure_conditions": [
+          {"type": "element_exists", "text": "Error"},
+          {"type": "element_exists", "resource_id": "android:id/alertTitle"}
+        ]
+      },
+
+      "recovery": {
+        "max_retries": 2,
+        "strategy": "back_and_retry"
+      }
+    }
+  ]
+}

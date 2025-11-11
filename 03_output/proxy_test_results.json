@@ -1,0 +1,82 @@
+[
+  {
+    "server": "211.241.190.9",
+    "port": 5009,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.24.120",
+    "port": 4020,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.24.43",
+    "port": 4043,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.24.61",
+    "port": 4061,
+    "result": "[UNKNOWN]"
+  },
+  {
+    "server": "211.254.24.98",
+    "port": 4098,
+    "result": "[UNKNOWN]"
+  },
+  {
+    "server": "211.254.26.175",
+    "port": 5075,
+    "result": "[UNKNOWN]"
+  },
+  {
+    "server": "211.254.28.68",
+    "port": 5068,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.38.140",
+    "port": 2040,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.52.150",
+    "port": 2050,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.60.16",
+    "port": 2016,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.69.212",
+    "port": 2012,
+    "result": "[UNKNOWN]"
+  },
+  {
+    "server": "211.254.70.135",
+    "port": 2035,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.70.227",
+    "port": 3027,
+    "result": "[UNKNOWN]"
+  },
+  {
+    "server": "211.254.70.242",
+    "port": 3042,
+    "result": "[FAIL] FAILED (no traffic)"
+  },
+  {
+    "server": "211.254.72.66",
+    "port": 3066,
+    "result": "[UNKNOWN]"
+  },
+  {
+    "server": "211.254.74.11",
+    "port": 3111,
+    "result": "[UNKNOWN]"
+  }
+]

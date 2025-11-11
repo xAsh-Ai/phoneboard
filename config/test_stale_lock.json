@@ -1,0 +1,18 @@
+{
+  "accounts": [
+    {
+      "email": "stale_test@gmail.com",
+      "password": "password",
+      "recovery_email": null,
+      "phone": null,
+      "device_id": null,
+      "notes": null,
+      "status": "in_use",
+      "blacklist_reason": null,
+      "blacklist_timestamp": null,
+      "last_used_device": "device_001",
+      "locked_by_thread": "new_thread",
+      "lock_timestamp": 1762250381.4499187
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_comment": "UI 덤프 데이터셋 수집 설정",
+
+  "enabled": true,
+
+  "_comment_save_on_success": "성공한 케이스도 저장할지 여부 (false 권장 - 저장 공간 절약)",
+  "save_on_success": false,
+
+  "_comment_save_on_failure": "실패한 케이스 저장 여부 (true 권장 - 디버깅 필수)",
+  "save_on_failure": true,
+
+  "_comment_save_screenshot": "스크린샷도 함께 저장할지 여부",
+  "save_screenshot": true,
+
+  "_comment_max_dumps_per_screen": "화면당 최대 저장 개수 (초과 시 오래된 것 삭제)",
+  "max_dumps_per_screen": 100,
+
+  "_comment_auto_cleanup_days": "자동 정리 기간 (일), 0이면 정리 안 함",
+  "auto_cleanup_days": 30,
+
+  "_comment_base_path": "UI 덤프 저장 기본 경로",
+  "base_path": "ui_dumps"
+}

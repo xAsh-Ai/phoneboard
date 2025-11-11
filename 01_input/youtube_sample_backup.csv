@@ -1,0 +1,5 @@
+videoUrl,accountId,comment,replyMode,note
+https://www.youtube.com/watch?v=dQw4w9WgXcQ,account1,Great video!,COMMENT,Test comment 1
+https://youtu.be/dQw4w9WgXcQ,account2,Nice work,REPLY_ALL,Test reply 1
+https://www.youtube.com/watch?v=jNQXAC9IVRw,account1,Amazing content,COMMENT,Test comment 2
+https://www.youtube.com/watch?v=invalid123,account3,This won't work,COMMENT,Invalid video ID test

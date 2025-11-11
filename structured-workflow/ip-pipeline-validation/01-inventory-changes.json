@@ -1,0 +1,403 @@
+{
+  "sessionId": "session_1761887309425_ykhh21hmi",
+  "phase": "AUDIT_INVENTORY",
+  "timestamp": "2025-10-31T05:15:00Z",
+  "taskSummary": "IP Pipeline Validation - ip.txt → device → validation → GUI",
+
+  "newFiles": [
+    {
+      "path": "src/nekobox/ip_validator.py",
+      "purpose": "Format validation and health checking for proxy IPs",
+      "priority": "HIGH",
+      "estimatedLines": 150,
+      "dependencies": ["src.nekobox.proxy_pool_manager"],
+      "keyFeatures": [
+        "IP address format validation (regex)",
+        "Port range validation (1-65535)",
+        "Credential format checking",
+        "Health check via SOCKS5 echo test",
+        "Result object with status and error message"
+      ]
+    },
+    {
+      "path": "src/nekobox/ip_loader.py",
+      "purpose": "Robust IP loading with retry logic and encoding support",
+      "priority": "HIGH",
+      "estimatedLines": 120,
+      "dependencies": ["time", "pathlib"],
+      "keyFeatures": [
+        "UTF-8-sig encoding support (BOM handling)",
+        "Exponential backoff retry (3 attempts)",
+        "Comment line support (# prefix)",
+        "OneDrive file lock handling",
+        "Structured error reporting"
+      ]
+    },
+    {
+      "path": "gui/components/proxy_status_badge.py",
+      "purpose": "Visual indicator for proxy validation status",
+      "priority": "MEDIUM",
+      "estimatedLines": 80,
+      "dependencies": ["tkinter"],
+      "keyFeatures": [
+        "Color-coded badges (green/yellow/red)",
+        "Status icons (✓/⚠️/✗)",
+        "Tooltip with error details",
+        "Hover effects"
+      ]
+    },
+    {
+      "path": "tests/test_ip_pipeline_e2e.py",
+      "purpose": "End-to-end integration tests for complete pipeline",
+      "priority": "HIGH",
+      "estimatedLines": 200,
+      "dependencies": ["unittest", "src.nekobox.*"],
+      "keyFeatures": [
+        "Mock ip.txt with various formats",
+        "Test validation success/failure paths",
+        "Test GUI reflection of validation results",
+        "Performance test (< 2s for 16 devices)",
+        "Error handling test cases"
+      ]
+    }
+  ],
+
+  "modifiedFiles": [
+    {
+      "path": "src/nekobox/proxy_pool_manager.py",
+      "priority": "HIGH",
+      "changes": [
+        {
+          "lineRange": "64-111",
+          "function": "load_proxies()",
+          "modification": "REFACTOR",
+          "description": "Replace direct file reading with ip_loader module",
+          "details": [
+            "Import IpLoader class",
+            "Delegate file reading to IpLoader.load_with_retry()",
+            "Add pre-validation using IpValidator",
+            "Only add validated proxies to pool",
+            "Track validation failures separately"
+          ],
+          "newCode": "from src.nekobox.ip_loader import IpLoader\nfrom src.nekobox.ip_validator import IpValidator\n\ndef load_proxies(self) -> int:\n    loader = IpLoader(self.ip_file)\n    validator = IpValidator()\n    \n    # Load with retry\n    raw_proxies, errors = loader.load_with_retry(max_attempts=3)\n    \n    # Validate each proxy\n    for proxy_data in raw_proxies:\n        result = validator.validate_proxy(**proxy_data)\n        if result.is_valid:\n            proxy = ProxyServer(**proxy_data)\n            self.proxy_pool.append(proxy)\n        else:\n            print(f\"[WARN] Skipping invalid proxy: {result.error}\")\n    \n    return len(self.proxy_pool)"
+        },
+        {
+          "lineRange": "13-21",
+          "class": "ProxyServer",
+          "modification": "ADD_FIELD",
+          "description": "Add validation tracking fields",
+          "details": [
+            "validation_status: str = 'pending' # pending, validated, failed",
+            "health_check_passed: bool = False",
+            "last_validated_at: Optional[str] = None",
+            "validation_error: Optional[str] = None"
+          ]
+        }
+      ],
+      "impactedComponents": [
+        "gui/controllers.py (uses ProxyPoolManager)",
+        "tests/*.py (all tests using ProxyPoolManager)"
+      ]
+    },
+    {
+      "path": "src/nekobox/profile_tracker.py",
+      "priority": "MEDIUM",
+      "changes": [
+        {
+          "lineRange": "58-98",
+          "function": "record_deployment()",
+          "modification": "ADD_PARAMETERS",
+          "description": "Add validation status and health check results",
+          "details": [
+            "Add validation_status parameter (default='validated')",
+            "Add health_check_passed parameter (default=False)",
+            "Add validation_error parameter (optional)",
+            "Store these fields in profile_data dict",
+            "Update JSON schema documentation"
+          ]
+        },
+        {
+          "lineRange": "100-110",
+          "function": "get_profile()",
+          "modification": "ENHANCE",
+          "description": "Return validation metadata",
+          "details": [
+            "Include validation_status in returned dict",
+            "Include health_check_passed in returned dict",
+            "Include validation_error if present"
+          ]
+        }
+      ],
+      "impactedComponents": [
+        "src/nekobox/profile_creator.py (calls record_deployment)",
+        "gui/controllers.py (calls get_profile)"
+      ]
+    },
+    {
+      "path": "src/nekobox/profile_creator.py",
+      "priority": "MEDIUM",
+      "changes": [
+        {
+          "lineRange": "690-710",
+          "function": "create_socks5_profile()",
+          "modification": "ADD_HEALTH_CHECK",
+          "description": "Add health check after deployment",
+          "details": [
+            "Import IpValidator",
+            "After XML verification, run health check",
+            "health_result = validator.check_health(server, port, username, password)",
+            "Pass health_check_passed=health_result.is_valid to record_deployment()",
+            "Log health check results"
+          ],
+          "newCode": "from src.nekobox.ip_validator import IpValidator\n\n# After line 698\nvalidator = IpValidator()\nhealth_result = validator.check_health(server, port, username, password)\n\n# Line 701-708\nself.profile_tracker.record_deployment(\n    device_id=self.device_id,\n    server=server,\n    port=port,\n    username=username,\n    password=password,\n    protocol=\"socks5\",\n    validation_status=\"validated\" if health_result.is_valid else \"failed\",\n    health_check_passed=health_result.is_valid,\n    validation_error=health_result.error if not health_result.is_valid else None\n)"
+        }
+      ]
+    },
+    {
+      "path": "gui/controllers.py",
+      "priority": "HIGH",
+      "changes": [
+        {
+          "lineRange": "241-270",
+          "function": "get_device_list()",
+          "modification": "ENHANCE_PROXY_INFO",
+          "description": "Add validation status to proxy_info dict",
+          "details": [
+            "When reading deployed_profile, include validation fields",
+            "proxy_info['validation_status'] = deployed_profile.get('validation_status', 'unknown')",
+            "proxy_info['health_check_passed'] = deployed_profile.get('health_check_passed', False)",
+            "proxy_info['validation_error'] = deployed_profile.get('validation_error')",
+            "For proxy_pool assignments, set validation_status based on ProxyServer fields"
+          ],
+          "newCode": "# Lines 246-254: deployed profile case\nproxy_info = {\n    \"ip\": deployed_profile[\"server\"],\n    \"port\": deployed_profile[\"port\"],\n    \"protocol\": deployed_profile[\"protocol\"],\n    \"username\": deployed_profile.get(\"username\"),\n    \"password\": deployed_profile.get(\"password\"),\n    \"status\": \"배포됨\",\n    \"validation_status\": deployed_profile.get(\"validation_status\", \"unknown\"),\n    \"health_check_passed\": deployed_profile.get(\"health_check_passed\", False),\n    \"validation_error\": deployed_profile.get(\"validation_error\")\n}"
+        }
+      ],
+      "impactedComponents": [
+        "gui/device_panel.py (displays proxy_info)",
+        "gui/main_window.py (uses controller data)"
+      ]
+    },
+    {
+      "path": "gui/device_panel.py",
+      "priority": "HIGH",
+      "changes": [
+        {
+          "lineRange": "295-305",
+          "section": "TreeView proxy column display",
+          "modification": "ADD_STATUS_BADGE",
+          "description": "Show validation status with color-coded icon",
+          "details": [
+            "Import proxy_status_badge module",
+            "Check proxy_info['validation_status']",
+            "Add status icon: ✓ (validated), ⚠️ (pending), ✗ (failed)",
+            "Color code text: green/yellow/red",
+            "Show health_check_passed status"
+          ],
+          "newCode": "# Lines 298-304: Enhanced display\nproxy_info = device.get(\"proxy\")\nif proxy_info and proxy_info.get(\"ip\"):\n    protocol = proxy_info.get('protocol', 'unknown').upper()\n    has_auth = ' 🔐' if proxy_info.get('username') else ''\n    \n    # Validation status icon\n    validation_status = proxy_info.get('validation_status', 'unknown')\n    if validation_status == 'validated' and proxy_info.get('health_check_passed'):\n        status_icon = '✓'\n        color_tag = 'valid'\n    elif validation_status == 'pending':\n        status_icon = '⚠️'\n        color_tag = 'warning'\n    else:\n        status_icon = '✗'\n        color_tag = 'error'\n    \n    proxy_display = f\"{status_icon} {proxy_info['ip']}:{proxy_info['port']} ({protocol}){has_auth}\"\nelse:\n    proxy_display = \"N/A ✗\""
+        },
+        {
+          "lineRange": "465-475",
+          "section": "Detail dialog proxy info",
+          "modification": "ADD_ERROR_TOOLTIP",
+          "description": "Show validation error details in detail dialog",
+          "details": [
+            "Display validation_error if present",
+            "Show health check status",
+            "Add tooltip with timestamp",
+            "Link to validation logs (future enhancement)"
+          ],
+          "newCode": "# Enhanced detail dialog\nvalidation_error = proxy_info.get('validation_error')\nif validation_error:\n    proxy_text += f\"\\n⚠️ Validation Error: {validation_error}\"\n\nhealth_passed = proxy_info.get('health_check_passed', False)\nproxy_text += f\"\\nHealth Check: {'✓ Passed' if health_passed else '✗ Failed'}\""
+        }
+      ]
+    },
+    {
+      "path": "gui/main_window.py",
+      "priority": "LOW",
+      "changes": [
+        {
+          "lineRange": "235-264",
+          "function": "_check_proxy_shortage()",
+          "modification": "ENHANCE_WARNING",
+          "description": "Include validation status in shortage warning",
+          "details": [
+            "Count proxies by validation_status",
+            "Show validated vs invalid vs pending counts",
+            "Warn if insufficient validated proxies (not just total count)"
+          ],
+          "newCode": "# Enhanced warning\nproxy_status = self.controller.proxy_pool.get_pool_status()\ntotal_proxies = proxy_status[\"total\"]\nvalidated_count = sum(1 for p in self.controller.proxy_pool.proxy_pool if p.validation_status == 'validated')\n\nif self.controller.vpn_enabled and validated_count < connected_devices:\n    shortage = connected_devices - validated_count\n    warning_msg = f\"\"\"\n⚠️ 검증된 프록시 부족 경고\n\n현재 연결된 디바이스: {connected_devices}개\n검증된 프록시: {validated_count}개\n총 프록시: {total_proxies}개\n부족한 검증 프록시: {shortage}개\n\"\"\""
+        }
+      ]
+    }
+  ],
+
+  "testFiles": [
+    {
+      "path": "tests/test_ip_validator.py",
+      "purpose": "Unit tests for IP validation logic",
+      "priority": "HIGH",
+      "testCases": [
+        "test_valid_ip_format",
+        "test_invalid_ip_format",
+        "test_port_range_validation",
+        "test_credential_validation",
+        "test_health_check_success",
+        "test_health_check_timeout",
+        "test_health_check_connection_refused"
+      ]
+    },
+    {
+      "path": "tests/test_ip_loader.py",
+      "purpose": "Unit tests for IP loading with retry",
+      "priority": "HIGH",
+      "testCases": [
+        "test_load_utf8_sig",
+        "test_load_with_comments",
+        "test_retry_on_file_lock",
+        "test_retry_exhaustion",
+        "test_blank_line_handling"
+      ]
+    },
+    {
+      "path": "tests/test_ip_pipeline_e2e.py",
+      "purpose": "End-to-end integration tests",
+      "priority": "HIGH",
+      "testCases": [
+        "test_complete_pipeline_success",
+        "test_partial_validation_failure",
+        "test_gui_displays_validation_status",
+        "test_performance_under_2_seconds",
+        "test_onedrive_file_lock_recovery"
+      ]
+    }
+  ],
+
+  "changesPriority": [
+    {
+      "order": 1,
+      "file": "src/nekobox/ip_validator.py",
+      "reason": "Foundation for all validation logic - must be created first"
+    },
+    {
+      "order": 2,
+      "file": "src/nekobox/ip_loader.py",
+      "reason": "Robust loading with retry - needed before refactoring proxy_pool_manager"
+    },
+    {
+      "order": 3,
+      "file": "src/nekobox/proxy_pool_manager.py",
+      "reason": "Integrate ip_loader and ip_validator - core pipeline changes"
+    },
+    {
+      "order": 4,
+      "file": "src/nekobox/profile_tracker.py",
+      "reason": "Add validation fields to JSON schema - enables tracking"
+    },
+    {
+      "order": 5,
+      "file": "src/nekobox/profile_creator.py",
+      "reason": "Add health check after deployment - validates actual connectivity"
+    },
+    {
+      "order": 6,
+      "file": "gui/controllers.py",
+      "reason": "Pass validation data to GUI - enables display"
+    },
+    {
+      "order": 7,
+      "file": "gui/components/proxy_status_badge.py",
+      "reason": "Visual components for status display"
+    },
+    {
+      "order": 8,
+      "file": "gui/device_panel.py",
+      "reason": "Display validation status and errors in UI"
+    },
+    {
+      "order": 9,
+      "file": "gui/main_window.py",
+      "reason": "Enhanced shortage warnings"
+    },
+    {
+      "order": 10,
+      "file": "tests/test_ip_validator.py",
+      "reason": "Test validation logic"
+    },
+    {
+      "order": 11,
+      "file": "tests/test_ip_loader.py",
+      "reason": "Test loading logic"
+    },
+    {
+      "order": 12,
+      "file": "tests/test_ip_pipeline_e2e.py",
+      "reason": "Integration tests for complete pipeline"
+    }
+  ],
+
+  "impactAnalysis": {
+    "breakingChanges": [
+      {
+        "file": "src/nekobox/proxy_pool_manager.py",
+        "change": "ProxyServer dataclass gains new fields",
+        "impact": "Any code directly creating ProxyServer objects must be updated",
+        "mitigation": "New fields have defaults, backwards compatible"
+      },
+      {
+        "file": "src/nekobox/profile_tracker.py",
+        "change": "record_deployment() signature changes (new optional params)",
+        "impact": "Existing calls work (defaults provided), but won't track validation",
+        "mitigation": "Update profile_creator.py to pass new params"
+      }
+    ],
+    "compatibilityIssues": [
+      {
+        "issue": "Existing proxy_assignments.json lacks validation fields",
+        "resolution": "profile_tracker.get_profile() uses .get() with defaults"
+      },
+      {
+        "issue": "GUI expects proxy_info dict format",
+        "resolution": "Add new fields as optional (backwards compatible)"
+      }
+    ],
+    "performanceImpact": {
+      "healthChecks": {
+        "description": "Adding health checks will increase deployment time",
+        "estimatedDelay": "~200ms per device",
+        "mitigation": "Run health checks in parallel using threading/asyncio",
+        "targetPerformance": "< 2 seconds for 16 devices = max 125ms per device including health check",
+        "implementation": "Use concurrent.futures.ThreadPoolExecutor with max_workers=16"
+      }
+    }
+  },
+
+  "risks": [
+    {
+      "risk": "Health checks may fail on valid proxies due to network issues",
+      "severity": "MEDIUM",
+      "mitigation": "Add retry logic (2-3 attempts) with exponential backoff for health checks"
+    },
+    {
+      "risk": "OneDrive file locking may still cause failures despite retry",
+      "severity": "LOW",
+      "mitigation": "Exponential backoff with jitter, log clear error messages"
+    },
+    {
+      "risk": "GUI may become cluttered with validation status info",
+      "severity": "LOW",
+      "mitigation": "Use tooltips and detail dialogs for verbose error messages"
+    },
+    {
+      "risk": "Performance target (< 2s) may not be achievable with synchronous health checks",
+      "severity": "HIGH",
+      "mitigation": "MANDATORY: Implement parallel health checks using threading"
+    }
+  ],
+
+  "estimatedEffort": {
+    "newFiles": "6-8 hours",
+    "modifications": "4-6 hours",
+    "testing": "3-4 hours",
+    "documentation": "1-2 hours",
+    "total": "14-20 hours"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "description": "Laixi 디바이스 번호 매핑 파일",
+  "last_updated": "2025-10-29",
+  "devices": {
+    "988919484344525849": {
+      "laixi_number": 1,
+      "name": "디바이스 1",
+      "group": ""
+    },
+    "98891a424446354950": {
+      "laixi_number": 2,
+      "name": "디바이스 2",
+      "group": ""
+    },
+    "988954364953444545": {
+      "laixi_number": 3,
+      "name": "디바이스 3",
+      "group": ""
+    },
+    "98895a375353353938": {
+      "laixi_number": 4,
+      "name": "디바이스 4",
+      "group": ""
+    },
+    "98895a45475043504e": {
+      "laixi_number": 5,
+      "name": "디바이스 5",
+      "group": ""
+    },
+    "98895a45554b325652": {
+      "laixi_number": 6,
+      "name": "디바이스 6",
+      "group": ""
+    },
+    "98895a463343344756": {
+      "laixi_number": 7,
+      "name": "디바이스 7",
+      "group": ""
+    },
+    "98896a33495647535a": {
+      "laixi_number": 8,
+      "name": "디바이스 8",
+      "group": ""
+    },
+    "98899a44503039374d": {
+      "laixi_number": 9,
+      "name": "디바이스 9",
+      "group": ""
+    },
+    "9889db45464e485044": {
+      "laixi_number": 10,
+      "name": "디바이스 10",
+      "group": ""
+    },
+    "988a1b325757493438": {
+      "laixi_number": 11,
+      "name": "디바이스 11",
+      "group": ""
+    },
+    "988a1b33474d505058": {
+      "laixi_number": 12,
+      "name": "디바이스 12",
+      "group": ""
+    },
+    "988b19394652323039": {
+      "laixi_number": 13,
+      "name": "디바이스 13",
+      "group": ""
+    },
+    "988b5a305a48415330": {
+      "laixi_number": 14,
+      "name": "디바이스 14",
+      "group": ""
+    },
+    "988b5a364e3737435a": {
+      "laixi_number": 15,
+      "name": "디바이스 15",
+      "group": ""
+    },
+    "988b5c353651394242": {
+      "laixi_number": 16,
+      "name": "디바이스 16",
+      "group": ""
+    }
+  }
+}

@@ -1,0 +1,6 @@
+videoUrl,accountId,comment,replyMode,note
+https://youtu.be/dQw4w9WgXcQ,account_001,정말 유익한 영상이네요! 감사합니다.,comment,테스트 댓글 1
+https://youtu.be/dQw4w9WgXcQ,account_002,잘 봤습니다. 구독했어요!,comment,테스트 댓글 2
+https://www.youtube.com/watch?v=jNQXAC9IVRw,account_003,좋은 정보 공유해주셔서 감사해요.,reply_all,모든 댓글에 답글
+https://www.youtube.com/watch?v=jNQXAC9IVRw,account_004,이 영상 덕분에 많이 배웠습니다!,comment,테스트 댓글 4
+https://youtu.be/9bZkp7q19f0,account_005,최고의 영상입니다. 👍,reply_target,특정 댓글에 답글

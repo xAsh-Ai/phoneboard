@@ -1,0 +1,124 @@
+{
+  "device_id": "988919484344525849",
+  "laixi_device": "Device-1",
+  "email": "hathithanhnhan475@gmail.com",
+  "strategy": "laixi_primary_hybrid",
+  "steps": [
+    {
+      "step": "adb_connect",
+      "success": true,
+      "detail": "ADB connected: 988919484344525849",
+      "duration": 0,
+      "timestamp": 1762415404.233394
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\01_initial_state.png",
+      "duration": 1.1220147609710693,
+      "timestamp": 1762415409.3810542
+    },
+    {
+      "step": "open_google_login",
+      "success": true,
+      "detail": "Google login page opened",
+      "duration": 0,
+      "timestamp": 1762415409.5070121
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\02_google_login_page.png",
+      "duration": 1.071392297744751,
+      "timestamp": 1762415414.5787115
+    },
+    {
+      "step": "input_text_adb",
+      "success": true,
+      "detail": "typed: 27 chars",
+      "duration": 0.7244968414306641,
+      "timestamp": 1762415416.2736573
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\03_email_entered.png",
+      "duration": 1.0907316207885742,
+      "timestamp": 1762415418.3657324
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\04_after_email_click.png",
+      "duration": 1.087092638015747,
+      "timestamp": 1762415421.9033492
+    },
+    {
+      "step": "enter_email",
+      "success": true,
+      "detail": "Email entry complete",
+      "duration": 0,
+      "timestamp": 1762415421.9033492
+    },
+    {
+      "step": "input_text_adb",
+      "success": true,
+      "detail": "typed: 15 chars",
+      "duration": 0.5944328308105469,
+      "timestamp": 1762415424.453989
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\05_password_entered.png",
+      "duration": 1.1002867221832275,
+      "timestamp": 1762415426.5548954
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\06_after_password_click.png",
+      "duration": 1.1009211540222168,
+      "timestamp": 1762415431.1086895
+    },
+    {
+      "step": "enter_password",
+      "success": true,
+      "detail": "Password entry complete",
+      "duration": 0,
+      "timestamp": 1762415431.1086895
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\07_verify_page.png",
+      "duration": 1.175623893737793,
+      "timestamp": 1762415434.2960415
+    },
+    {
+      "step": "verify_login",
+      "success": true,
+      "detail": "Login verified",
+      "duration": 0,
+      "timestamp": 1762415434.2960415
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "saved: screenshots\\improved_login\\08_youtube_page.png",
+      "duration": 1.107975959777832,
+      "timestamp": 1762415440.5447094
+    },
+    {
+      "step": "verify_youtube",
+      "success": true,
+      "detail": "YouTube access confirmed",
+      "duration": 0,
+      "timestamp": 1762415440.5457094
+    }
+  ],
+  "success": true,
+  "error": null,
+  "timings": {},
+  "total_duration": 36.37665390968323
+}

@@ -1,0 +1,6 @@
+{
+  "skip_visibility_check": true,
+  "force_all_videos_available": true,
+  "debug_mode": true,
+  "fallback_to_browser": true
+}

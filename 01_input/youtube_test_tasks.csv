@@ -1,0 +1,4 @@
+videoUrl,accountId,comment,replyMode,note
+https://www.youtube.com/watch?v=dQw4w9WgXcQ,test_account_1,Great video! 👍,comment,Test comment automation
+https://www.youtube.com/watch?v=dQw4w9WgXcQ,test_account_2,Thanks for sharing!,reply_all,Test reply automation
+https://www.youtube.com/watch?v=9bZkp7q19f0,test_account_3,Amazing content!,comment,Test second video

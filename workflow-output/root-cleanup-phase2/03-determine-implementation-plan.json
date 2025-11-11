@@ -1,0 +1,355 @@
+{
+  "metadata": {
+    "generatedDate": "2025-10-30",
+    "workflowSession": "root-cleanup-phase2",
+    "approachSelected": "Sequential Phased Migration",
+    "totalPhases": 9,
+    "estimatedDuration": "40 minutes",
+    "optionalPhases": [8]
+  },
+  "implementationSteps": [
+    {
+      "phase": 1,
+      "name": "Create Directory Structure",
+      "description": "Create all required directories for organization",
+      "operations": [
+        {"action": "create_directory", "path": "docs"},
+        {"action": "create_directory", "path": "docs/guides"},
+        {"action": "create_directory", "path": "docs/reports"},
+        {"action": "create_directory", "path": "docs/analysis"},
+        {"action": "create_directory", "path": "docs/archive"},
+        {"action": "create_directory", "path": "screenshots/debug"},
+        {"action": "create_directory", "path": "tools/scripts"}
+      ],
+      "successCriteria": [
+        "All 7 directories created",
+        "No permission errors",
+        "Directory structure matches plan"
+      ],
+      "validation": {
+        "method": "list_directory",
+        "expected": "7 new directories visible",
+        "command": "ls -la docs/ docs/guides/ docs/reports/ docs/analysis/ docs/archive/ screenshots/debug/ tools/scripts/"
+      },
+      "rollback": {
+        "method": "delete_empty_directories",
+        "risk": "low",
+        "steps": ["rm -rf docs/guides docs/reports docs/analysis docs/archive screenshots/debug tools/scripts"]
+      },
+      "estimatedTime": "5 minutes",
+      "dependencies": [],
+      "risk": "low",
+      "canSkip": false
+    },
+    {
+      "phase": 2,
+      "name": "Move XML UI Dumps",
+      "description": "Move all 60+ XML UI dump files to ui_dumps/",
+      "operations": [
+        {"action": "move_files", "pattern": "*.xml", "destination": "ui_dumps/", "count": "60+"}
+      ],
+      "successCriteria": [
+        "All XML files moved from root",
+        "All files present in ui_dumps/",
+        "No XML files remain in root (except in subdirs)"
+      ],
+      "validation": {
+        "method": "count_files",
+        "expected": "0 XML files in root",
+        "command": "find . -maxdepth 1 -name '*.xml' | wc -l"
+      },
+      "rollback": {
+        "method": "move_back",
+        "risk": "low",
+        "steps": ["mv ui_dumps/*.xml ./"]
+      },
+      "estimatedTime": "5 minutes",
+      "dependencies": [1],
+      "risk": "low",
+      "canSkip": false
+    },
+    {
+      "phase": 3,
+      "name": "Move Markdown Documentation",
+      "description": "Organize 40+ markdown files into docs/ subdirectories",
+      "operations": [
+        {"action": "move_files", "files": "guides", "destination": "docs/guides/", "count": 8},
+        {"action": "move_files", "files": "reports", "destination": "docs/reports/", "count": 8},
+        {"action": "move_files", "files": "analysis", "destination": "docs/analysis/", "count": 4},
+        {"action": "move_files", "files": "archive", "destination": "docs/archive/", "count": 20},
+        {"action": "move_files", "files": "root_docs", "destination": "docs/", "count": 2}
+      ],
+      "successCriteria": [
+        "All non-essential MD files moved from root",
+        "Only essential docs remain (CLAUDE.md, README.md, CONTRIBUTING.md)",
+        "All files in correct category directories"
+      ],
+      "validation": {
+        "method": "count_and_verify",
+        "expected": "3 MD files in root (CLAUDE.md, README.md, CONTRIBUTING.md)",
+        "command": "find . -maxdepth 1 -name '*.md' | wc -l"
+      },
+      "rollback": {
+        "method": "move_back_by_category",
+        "risk": "medium",
+        "steps": ["mv docs/guides/*.md ./ && mv docs/reports/*.md ./ && mv docs/analysis/*.md ./ && mv docs/archive/*.md ./"]
+      },
+      "estimatedTime": "10 minutes",
+      "dependencies": [1],
+      "risk": "medium",
+      "canSkip": false,
+      "notes": "May need to update references in CLAUDE.md"
+    },
+    {
+      "phase": 4,
+      "name": "Move Screenshot Images",
+      "description": "Move all 15+ PNG images to screenshots/debug/",
+      "operations": [
+        {"action": "move_files", "pattern": "*.png", "destination": "screenshots/debug/", "count": "15+"}
+      ],
+      "successCriteria": [
+        "All PNG files moved from root",
+        "All files present in screenshots/debug/",
+        "No PNG files remain in root"
+      ],
+      "validation": {
+        "method": "count_files",
+        "expected": "0 PNG files in root",
+        "command": "find . -maxdepth 1 -name '*.png' | wc -l"
+      },
+      "rollback": {
+        "method": "move_back",
+        "risk": "low",
+        "steps": ["mv screenshots/debug/*.png ./"]
+      },
+      "estimatedTime": "5 minutes",
+      "dependencies": [1],
+      "risk": "low",
+      "canSkip": false
+    },
+    {
+      "phase": 5,
+      "name": "Move Scripts and Data Files",
+      "description": "Organize .bat scripts and test data",
+      "operations": [
+        {"action": "move_file", "source": "create_profile_3039_pure_adb.bat", "destination": "tools/scripts/"},
+        {"action": "move_file", "source": "run_phoneboard.bat", "destination": "tools/scripts/"},
+        {"action": "move_file", "source": "proxy_test_results.json", "destination": "03_output/"}
+      ],
+      "successCriteria": [
+        "All .bat files moved to tools/scripts/",
+        "Test data moved to 03_output/",
+        "No script files remain in root"
+      ],
+      "validation": {
+        "method": "verify_locations",
+        "expected": "Files in target locations",
+        "command": "ls tools/scripts/*.bat 03_output/proxy_test_results.json"
+      },
+      "rollback": {
+        "method": "move_back",
+        "risk": "low",
+        "steps": ["mv tools/scripts/*.bat ./ && mv 03_output/proxy_test_results.json ./"]
+      },
+      "estimatedTime": "2 minutes",
+      "dependencies": [1],
+      "risk": "low",
+      "canSkip": false
+    },
+    {
+      "phase": 6,
+      "name": "Create INDEX.md Files",
+      "description": "Create navigation catalogs in each docs subdirectory",
+      "operations": [
+        {"action": "create_file", "path": "docs/INDEX.md", "template": "main_index"},
+        {"action": "create_file", "path": "docs/guides/INDEX.md", "template": "guides_index"},
+        {"action": "create_file", "path": "docs/reports/INDEX.md", "template": "reports_index"},
+        {"action": "create_file", "path": "docs/analysis/INDEX.md", "template": "analysis_index"},
+        {"action": "create_file", "path": "docs/archive/INDEX.md", "template": "archive_index"},
+        {"action": "create_file", "path": "screenshots/debug/INDEX.md", "template": "screenshots_index"},
+        {"action": "create_file", "path": "ui_dumps/README.md", "template": "ui_dumps_readme"}
+      ],
+      "successCriteria": [
+        "All 7 index files created",
+        "Each index contains file listings",
+        "Navigation instructions clear"
+      ],
+      "validation": {
+        "method": "verify_files_exist",
+        "expected": "7 index/readme files",
+        "command": "ls docs/INDEX.md docs/*/INDEX.md screenshots/debug/INDEX.md ui_dumps/README.md"
+      },
+      "rollback": {
+        "method": "delete_index_files",
+        "risk": "none",
+        "steps": ["rm docs/INDEX.md docs/*/INDEX.md screenshots/debug/INDEX.md ui_dumps/README.md"]
+      },
+      "estimatedTime": "5 minutes",
+      "dependencies": [3, 4],
+      "risk": "none",
+      "canSkip": false,
+      "notes": "Templates already prepared in inventory"
+    },
+    {
+      "phase": 7,
+      "name": "Update CLAUDE.md and Rename README",
+      "description": "Update documentation references and standardize README filename",
+      "operations": [
+        {"action": "read_file", "path": "README.md", "purpose": "check_if_exists"},
+        {"action": "rename_file", "source": "README_NEW.md", "destination": "README.md", "conditional": "if_no_conflict"},
+        {"action": "edit_file", "path": "CLAUDE.md", "operation": "add_section", "section": "Documentation Location"}
+      ],
+      "successCriteria": [
+        "README.md is primary readme",
+        "CLAUDE.md updated with new file locations",
+        "No broken references"
+      ],
+      "validation": {
+        "method": "verify_content",
+        "expected": "CLAUDE.md contains 'Documentation Location' section",
+        "command": "grep -q 'Documentation Location' CLAUDE.md && echo 'OK'"
+      },
+      "rollback": {
+        "method": "revert_changes",
+        "risk": "low",
+        "steps": ["git checkout CLAUDE.md", "mv README.md README_NEW.md"]
+      },
+      "estimatedTime": "3 minutes",
+      "dependencies": [3],
+      "risk": "low",
+      "canSkip": false,
+      "notes": "Update after docs moved to avoid broken links"
+    },
+    {
+      "phase": 8,
+      "name": "Clean Temporary Files (OPTIONAL)",
+      "description": "Delete temporary development artifacts",
+      "operations": [
+        {"action": "delete_file", "path": "all_imports.txt"},
+        {"action": "delete_file", "path": "all_python_files.txt"},
+        {"action": "delete_file", "path": "ip.txt"},
+        {"action": "delete_file", "path": "root_files.txt"},
+        {"action": "delete_file", "path": "nul"},
+        {"action": "delete_file", "path": "laixi_wsapi_demo.zip"}
+      ],
+      "successCriteria": [
+        "All temp files deleted",
+        "No leftover artifacts in root"
+      ],
+      "validation": {
+        "method": "verify_not_exist",
+        "expected": "Files do not exist",
+        "command": "! ls all_imports.txt ip.txt root_files.txt nul laixi_wsapi_demo.zip 2>/dev/null"
+      },
+      "rollback": {
+        "method": "none",
+        "risk": "none",
+        "steps": ["Files cannot be recovered - but they're temp files"]
+      },
+      "estimatedTime": "2 minutes",
+      "dependencies": [],
+      "risk": "none",
+      "canSkip": true,
+      "notes": "Optional phase - can skip if user wants to keep files"
+    },
+    {
+      "phase": 9,
+      "name": "Verify No Broken Links",
+      "description": "Check all markdown files for broken relative links",
+      "operations": [
+        {"action": "grep_all_markdown", "pattern": "\\[.*\\]\\(.*\\.md\\)", "purpose": "find_links"},
+        {"action": "verify_each_link", "method": "check_file_exists"},
+        {"action": "report_broken_links", "format": "list"}
+      ],
+      "successCriteria": [
+        "All markdown links verified",
+        "No broken relative links found",
+        "Any issues reported clearly"
+      ],
+      "validation": {
+        "method": "link_checker",
+        "expected": "0 broken links",
+        "command": "custom_link_check_script"
+      },
+      "rollback": {
+        "method": "not_applicable",
+        "risk": "none",
+        "steps": ["Verification only - no changes made"]
+      },
+      "estimatedTime": "3 minutes",
+      "dependencies": [3, 7],
+      "risk": "none",
+      "canSkip": false,
+      "notes": "Final verification before completion"
+    }
+  ],
+  "validationStrategy": {
+    "perPhase": {
+      "method": "immediate_verification",
+      "timing": "after_each_phase",
+      "blocking": true,
+      "description": "Verify phase completion before proceeding to next"
+    },
+    "final": {
+      "method": "comprehensive_check",
+      "timing": "after_phase_9",
+      "checks": [
+        "Root file count: 8-12 files",
+        "All XML in ui_dumps/",
+        "All docs in docs/",
+        "All images in screenshots/",
+        "All INDEX.md exist",
+        "CLAUDE.md updated",
+        "No broken links"
+      ]
+    },
+    "automated": {
+      "fileCount": "ls -1 | wc -l",
+      "xmlCheck": "find . -maxdepth 1 -name '*.xml' | wc -l",
+      "mdCheck": "find . -maxdepth 1 -name '*.md' | wc -l",
+      "pngCheck": "find . -maxdepth 1 -name '*.png' | wc -l"
+    }
+  },
+  "rollbackStrategy": {
+    "perPhase": {
+      "method": "phase_specific",
+      "description": "Each phase has documented rollback procedure",
+      "safety": "Can undo individual phases without affecting others"
+    },
+    "complete": {
+      "method": "git_reset",
+      "description": "If git repo exists, can reset to pre-cleanup state",
+      "command": "git reset --hard HEAD",
+      "alternative": "Manual restoration from backup"
+    },
+    "emergency": {
+      "method": "stop_at_any_phase",
+      "description": "Can halt execution at any phase boundary",
+      "preservation": "All completed phases remain valid"
+    }
+  },
+  "successMetrics": {
+    "primary": {
+      "rootFileCount": {"target": "8-12", "current": "140+", "reduction": "94%"},
+      "organizationScore": {"target": "100%", "current": "0%"},
+      "navigationEase": {"target": "High", "current": "Low"}
+    },
+    "secondary": {
+      "docsOrganized": {"target": true, "metric": "All in docs/"},
+      "xmlCleaned": {"target": true, "metric": "All in ui_dumps/"},
+      "imagesCleaned": {"target": true, "metric": "All in screenshots/"},
+      "indexesCreated": {"target": 7, "metric": "INDEX.md files"}
+    },
+    "quality": {
+      "brokenLinks": {"target": 0, "metric": "Broken markdown links"},
+      "brokenImports": {"target": 0, "metric": "Python import errors"},
+      "missingFiles": {"target": 0, "metric": "Lost files"}
+    }
+  },
+  "executionOrder": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "criticalPath": [1, 3, 7, 9],
+  "parallelizable": {
+    "phase2_and_4": "XML and PNG moves can be done simultaneously",
+    "phase6_creation": "INDEX.md files can be created in parallel"
+  }
+}

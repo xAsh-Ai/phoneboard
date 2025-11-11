@@ -1,0 +1,53 @@
+{
+  "device_id": "98891a424446354950",
+  "laixi_device": "Device-1",
+  "email": "your_email@gmail.com",
+  "strategy": "laixi_primary_hybrid",
+  "steps": [
+    {
+      "step": "adb_connect",
+      "success": true,
+      "detail": "ADB 연결 성공: 98891a424446354950",
+      "duration": 0,
+      "timestamp": 1762414285.1800222
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "저장: screenshots\\hybrid_login\\01_initial_state.png",
+      "duration": 1.1275665760040283,
+      "timestamp": 1762414290.329521
+    },
+    {
+      "step": "open_google_login",
+      "success": true,
+      "detail": "Google 로그인 페이지 열기 시도",
+      "duration": 0,
+      "timestamp": 1762414290.4280841
+    },
+    {
+      "step": "screenshot",
+      "success": true,
+      "detail": "저장: screenshots\\hybrid_login\\02_google_login_page.png",
+      "duration": 1.0699758529663086,
+      "timestamp": 1762414295.4991927
+    },
+    {
+      "step": "tap",
+      "success": true,
+      "detail": "(540, 840) 이메일 입력 필드",
+      "duration": 0.48725152015686035,
+      "timestamp": 1762414295.9874446
+    },
+    {
+      "step": "enter_email",
+      "success": false,
+      "detail": "이메일 입력 실패",
+      "duration": 0,
+      "timestamp": 1762414296.5327058
+    }
+  ],
+  "success": false,
+  "error": null,
+  "timings": {}
+}

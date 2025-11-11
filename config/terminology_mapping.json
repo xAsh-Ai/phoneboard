@@ -1,0 +1,402 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-11-04",
+  "description": "Terminology mapping for PhoneBoard GUI - Week 2 Day 7-8",
+  "purpose": "Replace technical terms with friendly Korean alternatives for improved usability",
+
+  "categories": {
+    "technical_terms": {
+      "ADB": {
+        "old": "ADB",
+        "new": "안드로이드 연결",
+        "alternative": "핸드폰 연결",
+        "context": "Android Debug Bridge - tool for device communication",
+        "usage": "button_labels, menu_items, error_messages, status_bar",
+        "occurrences": 107,
+        "priority": "HIGH"
+      },
+      "UI_Automator": {
+        "old": "UI Automator",
+        "new": "자동 클릭",
+        "alternative": "화면 자동 조작",
+        "context": "Automated UI interaction method",
+        "usage": "recovery_panel, settings_panel, tooltips",
+        "occurrences": 11,
+        "priority": "HIGH"
+      },
+      "NekoBox": {
+        "old": "NekoBox",
+        "new": "인터넷 우회",
+        "alternative": "VPN",
+        "context": "VPN application name for network bypass",
+        "usage": "device_panel, recovery_panel, context_menu",
+        "occurrences": 40,
+        "priority": "HIGH"
+      },
+      "Robust": {
+        "old": "Robust",
+        "new": "안정적",
+        "alternative": "확실한",
+        "context": "Deployment method descriptor indicating reliability",
+        "usage": "device_panel deployment buttons",
+        "occurrences": 17,
+        "priority": "HIGH"
+      },
+      "Level": {
+        "old": "Level 1/2/3/4/5",
+        "new": "방법 1/2/3/4/5",
+        "alternative": "자동화 방법",
+        "context": "Recovery method numbering - implies hierarchy when it's actually options",
+        "usage": "recovery_panel radio buttons and descriptions",
+        "occurrences": 25,
+        "priority": "HIGH"
+      },
+      "VPN": {
+        "old": "VPN",
+        "new": "VPN",
+        "alternative": "인터넷 우회",
+        "context": "Virtual Private Network - widely known term",
+        "usage": "all_panels",
+        "occurrences": 90,
+        "priority": "LOW",
+        "note": "Keep as-is - widely understood, hard to replace"
+      },
+      "Proxy": {
+        "old": "프록시",
+        "new": "중계 서버",
+        "alternative": "프록시",
+        "context": "Network proxy server",
+        "usage": "device_panel columns, proxy_status_badge",
+        "occurrences": 40,
+        "priority": "MEDIUM"
+      },
+      "Queue": {
+        "old": "큐",
+        "new": "대기 목록",
+        "alternative": "작업 줄",
+        "context": "Task queue for pending operations",
+        "usage": "device_panel columns, main_window status",
+        "occurrences": 18,
+        "priority": "MEDIUM"
+      },
+      "Timeout": {
+        "old": "타임아웃",
+        "new": "제한 시간",
+        "alternative": "대기 시간 초과",
+        "context": "Maximum wait time for operations",
+        "usage": "settings_panel",
+        "occurrences": 11,
+        "priority": "MEDIUM"
+      },
+      "Debug_Mode": {
+        "old": "디버그 모드",
+        "new": "디버그 모드",
+        "alternative": "개발자 모드",
+        "context": "Advanced debugging features",
+        "usage": "settings_panel",
+        "occurrences": 4,
+        "priority": "LOW",
+        "note": "Keep as-is - advanced feature, target users understand"
+      },
+      "Config": {
+        "old": "Config",
+        "new": "설정",
+        "alternative": "구성",
+        "context": "Configuration file",
+        "usage": "recovery_panel",
+        "occurrences": 3,
+        "priority": "MEDIUM"
+      }
+    },
+
+    "action_terms": {
+      "Deploy": {
+        "old": "배포",
+        "new": "자동 설정",
+        "alternative": "설치하기",
+        "context": "Automatic configuration deployment to devices",
+        "usage": "device_panel buttons, dialogs",
+        "occurrences": 45,
+        "priority": "HIGH"
+      },
+      "Standardization": {
+        "old": "표준화",
+        "new": "화면 크기 통일",
+        "alternative": "화면 맞추기",
+        "context": "Display size normalization across devices",
+        "usage": "device_panel button",
+        "occurrences": 8,
+        "priority": "HIGH"
+      },
+      "Batch": {
+        "old": "Batch",
+        "new": "순차",
+        "alternative": "차례로",
+        "context": "Sequential processing of devices",
+        "usage": "deployment methods, dialogs",
+        "occurrences": 12,
+        "priority": "MEDIUM"
+      },
+      "Parallel": {
+        "old": "Parallel",
+        "new": "동시",
+        "alternative": "한꺼번에",
+        "context": "Concurrent processing of multiple devices",
+        "usage": "deployment methods, dialogs",
+        "occurrences": 10,
+        "priority": "MEDIUM"
+      },
+      "Scan": {
+        "old": "스캔",
+        "new": "찾기",
+        "alternative": "검색",
+        "context": "Device discovery via ADB",
+        "usage": "menu_items, buttons",
+        "occurrences": 8,
+        "priority": "MEDIUM"
+      },
+      "Screenshot": {
+        "old": "Screenshot",
+        "new": "스크린샷",
+        "alternative": "화면 캡처",
+        "context": "Screen capture for debugging",
+        "usage": "settings_panel, context_menu",
+        "occurrences": 6,
+        "priority": "LOW",
+        "note": "Keep as-is - commonly understood"
+      },
+      "Reset": {
+        "old": "초기화",
+        "new": "초기화",
+        "alternative": "리셋",
+        "context": "Reset to initial state",
+        "usage": "all_panels",
+        "occurrences": 30,
+        "priority": "LOW",
+        "note": "Already Korean, naturally understood"
+      },
+      "Retry": {
+        "old": "재시도",
+        "new": "재시도",
+        "alternative": "다시 시도",
+        "context": "Retry failed operation",
+        "usage": "all_panels",
+        "occurrences": 15,
+        "priority": "LOW",
+        "note": "Already Korean, naturally understood"
+      },
+      "Refresh": {
+        "old": "새로고침",
+        "new": "새로고침",
+        "alternative": "갱신",
+        "context": "Refresh data/UI",
+        "usage": "all_panels",
+        "occurrences": 12,
+        "priority": "LOW",
+        "note": "Already Korean, naturally understood"
+      },
+      "Recovery": {
+        "old": "복구",
+        "new": "복구",
+        "alternative": "회복",
+        "context": "Recover from error state",
+        "usage": "recovery_panel",
+        "occurrences": 50,
+        "priority": "LOW",
+        "note": "Already Korean, naturally understood"
+      }
+    },
+
+    "status_terms": {
+      "Connected": {
+        "old": "연결됨",
+        "new": "연결됨",
+        "alternative": "온라인",
+        "context": "Device connection status",
+        "usage": "status_display",
+        "occurrences": 20,
+        "priority": "LOW",
+        "note": "Already Korean, clear meaning"
+      },
+      "Offline": {
+        "old": "Offline",
+        "new": "연결 끊김",
+        "alternative": "오프라인",
+        "context": "Device disconnected status",
+        "usage": "status_display",
+        "occurrences": 15,
+        "priority": "MEDIUM"
+      },
+      "Working": {
+        "old": "작업중",
+        "new": "작업중",
+        "alternative": "실행중",
+        "context": "Device actively processing",
+        "usage": "status_display",
+        "occurrences": 18,
+        "priority": "LOW",
+        "note": "Already Korean, clear meaning"
+      },
+      "Waiting": {
+        "old": "대기중",
+        "new": "대기중",
+        "alternative": "기다리는 중",
+        "context": "Device waiting for task",
+        "usage": "status_display",
+        "occurrences": 22,
+        "priority": "LOW",
+        "note": "Already Korean, clear meaning"
+      },
+      "Completed": {
+        "old": "완료",
+        "new": "완료",
+        "alternative": "성공",
+        "context": "Task completed successfully",
+        "usage": "status_display",
+        "occurrences": 25,
+        "priority": "LOW",
+        "note": "Already Korean, clear meaning"
+      },
+      "Failed": {
+        "old": "실패",
+        "new": "실패",
+        "alternative": "오류",
+        "context": "Task failed to complete",
+        "usage": "status_display",
+        "occurrences": 20,
+        "priority": "LOW",
+        "note": "Already Korean, clear meaning"
+      },
+      "Active": {
+        "old": "Active",
+        "new": "활성",
+        "alternative": "실행중",
+        "context": "Feature or service is active",
+        "usage": "status_display",
+        "occurrences": 8,
+        "priority": "LOW"
+      },
+      "Blocked": {
+        "old": "Blocked",
+        "new": "차단됨",
+        "alternative": "막힘",
+        "context": "Account or feature blocked",
+        "usage": "youtube_login_panel",
+        "occurrences": 5,
+        "priority": "MEDIUM"
+      },
+      "Ready": {
+        "old": "준비",
+        "new": "준비",
+        "alternative": "대기",
+        "context": "Device ready for tasks",
+        "usage": "status_display",
+        "occurrences": 10,
+        "priority": "LOW",
+        "note": "Already Korean, clear meaning"
+      }
+    }
+  },
+
+  "ui_elements": {
+    "buttons": {
+      "device_scan": {
+        "old": "ADB 디바이스 스캔",
+        "new": "📱 핸드폰 찾기",
+        "file": "gui/main_window.py"
+      },
+      "nekobox_deploy_robust": {
+        "old": "NekoBox 배포 (Robust)",
+        "new": "🌐 인터넷 설정 (안정적)",
+        "file": "gui/device_panel.py"
+      },
+      "display_standardization": {
+        "old": "디스플레이 표준화",
+        "new": "📱 화면 크기 통일",
+        "file": "gui/device_panel.py"
+      },
+      "batch_deploy": {
+        "old": "Batch 배포 (순차)",
+        "new": "차례로 설정 (순차)",
+        "file": "gui/device_panel.py"
+      },
+      "parallel_deploy": {
+        "old": "Parallel 배포 (병렬)",
+        "new": "동시 설정 (병렬)",
+        "file": "gui/device_panel.py"
+      }
+    },
+
+    "column_headers": {
+      "device_id": {
+        "old": "ID (끝4자리)",
+        "new": "기기 번호",
+        "file": "gui/device_panel.py"
+      },
+      "proxy": {
+        "old": "프록시",
+        "new": "중계 서버",
+        "file": "gui/device_panel.py"
+      },
+      "queue": {
+        "old": "큐",
+        "new": "대기",
+        "file": "gui/device_panel.py"
+      }
+    },
+
+    "menu_items": {
+      "adb_scan": {
+        "old": "ADB 디바이스 스캔",
+        "new": "📱 핸드폰 찾기",
+        "file": "gui/main_window.py"
+      }
+    },
+
+    "radio_buttons": {
+      "level1": {
+        "old": "Level 1: Config 파일 방식",
+        "new": "방법 1: 설정 파일 방식 (빠름)",
+        "file": "gui/recovery_panel.py"
+      },
+      "level2": {
+        "old": "Level 2: 스마트 자동 복구 (UI Automator)",
+        "new": "방법 2: 자동 클릭 방식 (권장)",
+        "file": "gui/recovery_panel.py"
+      },
+      "level3": {
+        "old": "Level 3: 빠른 복구 (하드코딩 좌표)",
+        "new": "방법 3: 빠른 클릭 방식",
+        "file": "gui/recovery_panel.py"
+      },
+      "level4": {
+        "old": "Level 4: 반자동 복구 (수동 VPN 전환)",
+        "new": "방법 4: 반자동 방식 (안전)",
+        "file": "gui/recovery_panel.py"
+      },
+      "level5": {
+        "old": "Level 5: 완전 실패 시 긴급 알림",
+        "new": "방법 5: 수동 처리 (긴급)",
+        "file": "gui/recovery_panel.py"
+      }
+    }
+  },
+
+  "statistics": {
+    "total_terms_identified": 30,
+    "high_priority_changes": 10,
+    "medium_priority_changes": 8,
+    "low_priority_changes": 12,
+    "files_requiring_updates": 12,
+    "estimated_total_changes": 180,
+    "target_usability_improvement": "5.5/10 → 7.5-8.0/10"
+  },
+
+  "implementation_notes": {
+    "preserve_technical_in_code": "Variable names, function names, and log messages keep technical terms for debugging",
+    "update_tooltips_simultaneously": "Every label change must have matching tooltip update",
+    "consistent_emoji_usage": "Use same emoji for same concept across all files (🌐=internet, 📱=phone, 🔄=refresh)",
+    "test_on_real_users": "If possible, have non-technical person try GUI after changes",
+    "backward_compatibility": "Old config files should still work with new terminology"
+  }
+}

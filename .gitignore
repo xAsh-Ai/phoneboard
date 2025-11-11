@@ -1,0 +1,59 @@
+# UI 덤프 데이터셋 (개인정보 포함 가능)
+ui_dumps/
+temp_*.xml
+*_failure.xml
+*_hybrid.xml
+*_vpn_ui.xml
+
+.clinerules/byterover-rules.md
+.kilocode/rules/byterover-rules.md
+.roo/rules/byterover-rules.md
+.windsurf/rules/byterover-rules.md
+.cursor/rules/byterover-rules.mdc
+.kiro/steering/byterover-rules.md
+.qoder/rules/byterover-rules.md
+.augment/rules/byterover-rules.md
+
+# Windows system directories (permission denied)
+AppData/
+Local Settings/
+Application Data/
+Cookies/
+Recent/
+NetHood/
+PrintHood/
+SendTo/
+Templates/
+My Documents/
+My Music/
+My Pictures/
+My Videos/
+Documents/My Music/
+Documents/My Pictures/
+Documents/My Videos/
+프로그램/
+시작 메뉴/
+
+# Nested AppData paths
+AppData/Local/
+AppData/Local/Application Data/
+AppData/Local/History/
+AppData/Local/Microsoft/
+AppData/Local/Temp/
+AppData/Roaming/
+AppData/Roaming/Microsoft/
+
+# Special files that cause issues
+nul
+**/nul
+03_output/nul
+*.log
+debug.log
+
+# Very long path directories (filename too long error)
+**/structured-workflow/reorganize-phoneboard-codebase-by-creating-proper-folder-structure-src-tests-docs-data-moving-files-to-appropriate-locations-updating-import-paths-and-creating-indexmd-files-in-each-folder-to-prevent-duplicate-file-creation/
+
+# APK files (large binary files)
+apks/
+*.apk
+*.apkm

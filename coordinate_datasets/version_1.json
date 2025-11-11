@@ -1,0 +1,59 @@
+{
+  "version": "version_1",
+  "device_info": {
+    "device_id": "988954364953444545",
+    "resolution": {
+      "width": 1080,
+      "height": 2220
+    }
+  },
+  "workflow": [
+    {
+      "step": 1,
+      "name": "메뉴_열기",
+      "description": "메뉴 열기",
+      "pre_verification": {
+        "required_elements": [],
+        "forbidden_elements": [
+          "android:id/alertTitle"
+        ]
+      },
+      "click_target": {
+        "primary_selector": {
+          "resource_id": "moe.nb4a:id/action_add",
+          "content_desc": "Add Profile"
+        },
+        "fallback_selectors": [],
+        "expected_coords": {
+          "x": 0.825,
+          "y": 0.06126126126126126
+        },
+        "tolerance": 50
+      },
+      "post_verification": {
+        "wait_ms": 1500,
+        "success_conditions": [
+          {
+            "type": "screen_changed",
+            "min_percent": 5
+          }
+        ],
+        "failure_conditions": [
+          {
+            "type": "element_exists",
+            "text": "Error"
+          },
+          {
+            "type": "element_exists",
+            "resource_id": "android:id/alertTitle"
+          }
+        ]
+      },
+      "recovery": {
+        "max_retries": 2,
+        "strategy": "back_and_retry",
+        "fallback": "restart_app"
+      }
+    }
+  ]
+}

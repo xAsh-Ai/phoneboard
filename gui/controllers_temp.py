@@ -1,0 +1,505 @@
+"""
+GUI Controller
+GUI?Ä Î∞±Ïóî???úÏä§?úÏùÑ ?∞Í≤∞?òÎäî Î∏åÎ¶øÏßÄ
+"""
+
+import threading
+import time
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import List, Dict, Callable, Optional
+from datetime import datetime
+
+# Windows?êÏÑú subprocess ÏΩòÏÜî Ï∞??®Í∏∞Í∏?
+if sys.platform == "win32":
+    SUBPROCESS_FLAGS = subprocess.CREATE_NO_WINDOW
+else:
+    SUBPROCESS_FLAGS = 0
+
+
+class GUIController:
+    """GUI-Î∞±Ïóî??Î∏åÎ¶øÏßÄ Ïª®Ìä∏Î°§Îü¨"""
+
+    def __init__(self, main_window):
+        self.main_window = main_window
+
+        # ?îÎ∞î?¥Ïä§ ?∞Ïù¥??
+        self.devices = []
+        self.selected_devices = set()
+
+        # ?§Ï†ï
+        self.settings = self._load_default_settings()
+
+        # Î∞±Í∑∏?ºÏö¥???§Î†à??
+        self.running = False
+        self.refresh_thread = None
+
+        # Î≥µÍµ¨ ÏßÑÌñâ Ï§ëÏù∏ ?îÎ∞î?¥Ïä§
+        self.recovery_tasks = {}
+
+    def start(self):
+        """Ïª®Ìä∏Î°§Îü¨ ?úÏûë"""
+        self.running = True
+        self.refresh_devices()
+
+        # Î∞±Í∑∏?ºÏö¥???àÎ°úÍ≥†Ïπ® ?§Î†à??
+        self.refresh_thread = threading.Thread(target=self._background_refresh, daemon=True)
+        self.refresh_thread.start()
+
+    def stop(self):
+        """Ïª®Ìä∏Î°§Îü¨ Ï§ëÏ?"""
+        self.running = False
+        if self.refresh_thread:
+            self.refresh_thread.join(timeout=2)
+
+    def _background_refresh(self):
+        """Î∞±Í∑∏?ºÏö¥???îÎ∞î?¥Ïä§ ?ÅÌÉú ?àÎ°úÍ≥†Ïπ®"""
+        while self.running:
+            try:
+                self.refresh_devices()
+                time.sleep(5)  # 5Ï¥àÎßà???àÎ°úÍ≥†Ïπ®
+            except Exception as e:
+                print(f"Background refresh error: {e}")
+
+    # ========== ?îÎ∞î?¥Ïä§ Í¥ÄÎ¶?==========
+
+    def get_devices(self) -> List[Dict]:
+        """?îÎ∞î?¥Ïä§ Î™©Î°ù Î∞òÌôò"""
+        return self.devices
+
+    def get_selected_devices(self) -> List[str]:
+        """?†ÌÉù???îÎ∞î?¥Ïä§ ID Î™©Î°ù Î∞òÌôò"""
+        # device_panel?êÏÑú ?†ÌÉù???îÎ∞î?¥Ïä§ Í∞Ä?∏Ïò§Í∏?
+        if hasattr(self.main_window, 'device_panel'):
+            return list(self.main_window.device_panel.selected_devices)
+        return []
+
+    def refresh_devices(self):
+        """?îÎ∞î?¥Ïä§ Î™©Î°ù ?àÎ°úÍ≥†Ïπ® (ADB ?§Ï∫î)"""
+        try:
+            # ADB devices Î™ÖÎ†π ?§Ìñâ
+            result = subprocess.run(
+                ["adb", "devices"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                creationflags=SUBPROCESS_FLAGS
+            )
+
+            devices = []
+            device_number = 1  # ?îÎ∞î?¥Ïä§ Î≤àÌò∏ Ïπ¥Ïö¥??
+            for line in result.stdout.split("\n")[1:]:  # Ï≤?Ï§?"List of devices attached" ?§ÌÇµ
+                line = line.strip()
+                if line and "\t" in line:
+                    device_id, status = line.split("\t")
+                    if status == "device":
+                        # ?îÎ∞î?¥Ïä§ ?ïÎ≥¥ ?òÏßë
+                        device_info = self._get_device_info(device_id, device_number)
+                        devices.append(device_info)
+                        device_number += 1
+
+            self.devices = devices
+
+            # GUI ?ÖÎç∞?¥Ìä∏ (Î©îÏù∏ ?§Î†à?úÏóê???§Ìñâ)
+            if hasattr(self.main_window, 'device_panel'):
+                self.main_window.root.after(0, self.main_window.device_panel.refresh)
+
+            # ?ÅÌÉúÎ∞??ÖÎç∞?¥Ìä∏
+            queue_total = sum(d.get("queue_size", 0) for d in devices)
+            active_count = sum(1 for d in devices if "?ëÏóÖ" in d.get("status", ""))
+            self.main_window.root.after(
+                0,
+                lambda: self.main_window.update_status_bar(len(devices), queue_total, active_count, "Ï§ÄÎπ?)
+            )
+
+        except subprocess.TimeoutExpired:
+            print("ADB devices command timed out")
+        except FileNotFoundError:
+            print("ADB not found. Please install Android Debug Bridge.")
+        except Exception as e:
+            print(f"Error refreshing devices: {e}")
+
+    def _get_device_info(self, device_id: str, device_number: int) -> Dict:
+        """Í∞úÎ≥Ñ ?îÎ∞î?¥Ïä§ ?ÅÏÑ∏ ?ïÎ≥¥ ?òÏßë"""
+        device_info = {
+            "device_id": device_id,
+            "device_number": device_number,
+            "display_name": f"?îÎ∞î?¥Ïä§ {device_number}",
+            "short_id": device_id[-4:] if len(device_id) >= 4 else device_id,
+            "ip": "N/A",
+            "status": "?∞Í≤∞??,
+            "youtube_status": "Unknown",
+            "queue_size": 0,
+            "last_active": datetime.now().strftime("%H:%M:%S"),
+            "completed_today": 0
+        }
+
+        try:
+            # IP Ï£ºÏÜå ?ïÏù∏
+            ip_result = subprocess.run(
+                ["adb", "-s", device_id, "shell", "ip", "addr", "show", "wlan0"],
+                capture_output=True,
+                text=True,
+                timeout=3
+            )
+            # "inet 192.168.1.100/24" ?ïÏãù?êÏÑú IP Ï∂îÏ∂ú
+            for line in ip_result.stdout.split("\n"):
+                if "inet " in line:
+                    ip = line.strip().split()[1].split("/")[0]
+                    device_info["ip"] = ip
+                    break
+
+            # YouTube ?ÅÌÉú ?ïÏù∏ (?®ÌÇ§ÏßÄ ?§Ïπò ?¨Î?)
+            youtube_result = subprocess.run(
+                ["adb", "-s", device_id, "shell", "pm", "list", "packages", "com.google.android.youtube"],
+                capture_output=True,
+                text=True,
+                timeout=3
+            )
+            if "com.google.android.youtube" in youtube_result.stdout:
+                device_info["youtube_status"] = "?§Ïπò??
+            else:
+                device_info["youtube_status"] = "ÎØ∏ÏÑ§Ïπ?
+
+        except subprocess.TimeoutExpired:
+            device_info["status"] = "?ëÎãµ ?ÜÏùå"
+        except Exception as e:
+            device_info["status"] = f"?§Î•ò: {str(e)[:20]}"
+
+        return device_info
+
+    def scan_devices(self):
+        """ADB ?îÎ∞î?¥Ïä§ ?§Ï∫î (?òÎèô)"""
+        self.refresh_devices()
+        if hasattr(self.main_window, 'logs_panel'):
+            self.main_window.logs_panel.add_log(
+                "INFO",
+                f"?îÎ∞î?¥Ïä§ ?§Ï∫î ?ÑÎ£å: {len(self.devices)}?Ä Î∞úÍ≤¨"
+            )
+
+    def get_device_details(self, device_id: str) -> Dict:
+        """?îÎ∞î?¥Ïä§ ?ÅÏÑ∏ ?ïÎ≥¥"""
+        # Í∏∞Î≥∏ ?ïÎ≥¥
+        device = next((d for d in self.devices if d["device_id"] == device_id), None)
+        if not device:
+            return {"device_id": device_id, "error": "Device not found"}
+
+        # Ï∂îÍ? ?ÅÏÑ∏ ?ïÎ≥¥ ?òÏßë
+        try:
+            # Î™®Îç∏Î™?
+            model_result = subprocess.run(
+                ["adb", "-s", device_id, "shell", "getprop", "ro.product.model"],
+                capture_output=True,
+                text=True,
+                timeout=3
+            )
+            device["model"] = model_result.stdout.strip() or "Unknown"
+
+            # Android Î≤ÑÏ†Ñ
+            version_result = subprocess.run(
+                ["adb", "-s", device_id, "shell", "getprop", "ro.build.version.release"],
+                capture_output=True,
+                text=True,
+                timeout=3
+            )
+            device["android_version"] = version_result.stdout.strip() or "Unknown"
+
+            # YouTube Î≤ÑÏ†Ñ
+            youtube_version_result = subprocess.run(
+                ["adb", "-s", device_id, "shell", "dumpsys", "package", "com.google.android.youtube", "|", "grep", "versionName"],
+                capture_output=True,
+                text=True,
+                timeout=3
+            )
+            device["youtube_version"] = "N/A"  # ?åÏã± ?ÑÏöî
+
+            # NekoBox ?ÅÌÉú
+            nekobox_result = subprocess.run(
+                ["adb", "-s", device_id, "shell", "pm", "list", "packages", "moe.nb4a"],
+                capture_output=True,
+                text=True,
+                timeout=3
+            )
+            device["nekobox_status"] = "?§Ïπò?? if "moe.nb4a" in nekobox_result.stdout else "ÎØ∏ÏÑ§Ïπ?
+            device["vpn_connected"] = "N/A"
+
+        except Exception as e:
+            device["error"] = str(e)
+
+        return device
+
+    # ========== YouTube ?úÏñ¥ ==========
+
+    def start_youtube(self, device_ids: List[str]):
+        """YouTube ?úÏûë"""
+        for device_id in device_ids:
+            threading.Thread(
+                target=self._start_youtube_thread,
+                args=(device_id,),
+                daemon=True
+            ).start()
+
+    def _start_youtube_thread(self, device_id: str):
+        """YouTube ?úÏûë (?§Î†à??"""
+        try:
+            subprocess.run(
+                ["adb", "-s", device_id, "shell", "am", "start", "-n",
+                 "com.google.android.youtube/com.google.android.youtube.HomeActivity"],
+                capture_output=True,
+                timeout=5
+            )
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("INFO", f"YouTube ?úÏûë ?ÑÎ£å", device_id)
+        except Exception as e:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("ERROR", f"YouTube ?úÏûë ?§Ìå®: {e}", device_id)
+
+    def stop_youtube(self, device_ids: List[str]):
+        """YouTube Ï§ëÏ?"""
+        for device_id in device_ids:
+            threading.Thread(
+                target=self._stop_youtube_thread,
+                args=(device_id,),
+                daemon=True
+            ).start()
+
+    def _stop_youtube_thread(self, device_id: str):
+        """YouTube Ï§ëÏ? (?§Î†à??"""
+        try:
+            subprocess.run(
+                ["adb", "-s", device_id, "shell", "am", "force-stop", "com.google.android.youtube"],
+                capture_output=True,
+                timeout=5
+            )
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("INFO", f"YouTube Ï§ëÏ? ?ÑÎ£å", device_id)
+        except Exception as e:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("ERROR", f"YouTube Ï§ëÏ? ?§Ìå®: {e}", device_id)
+
+    def reset_youtube(self, device_ids: List[str]):
+        """YouTube ?∞Ïù¥??Ï¥àÍ∏∞??""
+        for device_id in device_ids:
+            threading.Thread(
+                target=self._reset_youtube_thread,
+                args=(device_id,),
+                daemon=True
+            ).start()
+
+    def _reset_youtube_thread(self, device_id: str):
+        """YouTube Ï¥àÍ∏∞??(?§Î†à??"""
+        try:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("INFO", f"YouTube Ï¥àÍ∏∞???úÏûë", device_id)
+
+            # pm clear Î™ÖÎ†π
+            subprocess.run(
+                ["adb", "-s", device_id, "shell", "pm", "clear", "com.google.android.youtube"],
+                capture_output=True,
+                timeout=10
+            )
+
+            time.sleep(2)
+
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("INFO", f"YouTube Ï¥àÍ∏∞???ÑÎ£å (5-10Ï¥??åÏöî)", device_id)
+        except Exception as e:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("ERROR", f"YouTube Ï¥àÍ∏∞???§Ìå®: {e}", device_id)
+
+    # ========== VPN ?úÏñ¥ ==========
+
+    def connect_vpn(self, device_ids: List[str]):
+        """VPN ?∞Í≤∞"""
+        for device_id in device_ids:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("WARNING", f"VPN ?∞Í≤∞ Í∏∞Îä• ÎØ∏Íµ¨??, device_id)
+
+    def disconnect_vpn(self, device_ids: List[str]):
+        """VPN ?¥Ï†ú"""
+        for device_id in device_ids:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("WARNING", f"VPN ?¥Ï†ú Í∏∞Îä• ÎØ∏Íµ¨??, device_id)
+
+    # ========== Î≥µÍµ¨ ?úÏä§??==========
+
+    def start_recovery(self, device_ids: List[str], level: int = 2):
+        """Î≥µÍµ¨ ?úÏûë (?îÎ∞î?¥Ïä§ ?®ÎÑê?êÏÑú ?∏Ï∂ú)"""
+        for device_id in device_ids:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("INFO", f"Î≥µÍµ¨ ?úÏûë (Level {level})", device_id)
+        # recovery_panelÎ°??ÑÌôò
+        if hasattr(self.main_window, 'recovery_panel'):
+            self.main_window.notebook.select(self.main_window.recovery_panel.frame)
+
+    def start_recovery_async(self, device_ids: List[str], level: int, callback: Callable):
+        """ÎπÑÎèôÍ∏?Î≥µÍµ¨ ?úÏûë (recovery_panel?êÏÑú ?∏Ï∂ú)"""
+        for device_id in device_ids:
+            thread = threading.Thread(
+                target=self._recovery_thread,
+                args=(device_id, level, callback),
+                daemon=True
+            )
+            thread.start()
+
+    def _recovery_thread(self, device_id: str, level: int, callback: Callable):
+        """Î≥µÍµ¨ ?§Î†à??""
+        try:
+            callback(device_id, 0, "Î≥µÍµ¨ ?úÏûë...")
+
+            if level == 2:
+                # Level 2: UI Automator
+                callback(device_id, 20, "NekoBox Ï¥àÍ∏∞??Ï§?..")
+                time.sleep(2)
+
+                callback(device_id, 40, "???ÑÎ°ú???ùÏÑ± Ï§?..")
+                time.sleep(3)
+
+                callback(device_id, 60, "VPN ?∞Í≤∞ Ï§?..")
+                time.sleep(3)
+
+                callback(device_id, 80, "YouTube Ï¥àÍ∏∞??Ï§?..")
+                self._reset_youtube_thread(device_id)
+
+                callback(device_id, 100, "Î≥µÍµ¨ ?ÑÎ£å")
+
+            elif level == 3:
+                # Level 3: Í≥†Ï†ï Ï¢åÌëú
+                callback(device_id, 20, "Í≥†Ï†ï Ï¢åÌëú Î∞©Ïãù ?úÎèÑ Ï§?..")
+                time.sleep(2)
+
+                callback(device_id, 50, "YouTube Ï¥àÍ∏∞??Ï§?..")
+                self._reset_youtube_thread(device_id)
+
+                callback(device_id, 100, "Î≥µÍµ¨ ?ÑÎ£å (Î∂ÄÎ∂?")
+
+            elif level == 4:
+                # Level 4: Î∞òÏûê??
+                callback(device_id, 10, "?òÎèô Í∞úÏûÖ ?ÄÍ∏?Ï§?..")
+                if hasattr(self.main_window, 'logs_panel'):
+                    self.main_window.logs_panel.add_log(
+                        "WARNING",
+                        f"NekoBox ?ÑÎ°ú?ÑÏùÑ ?òÎèô?ºÎ°ú ?ÑÌôò?òÏÑ∏??,
+                        device_id
+                    )
+
+                # ?¨Ïö©??Í∞úÏûÖ ?ÄÍ∏?(?úÎ??àÏù¥??
+                time.sleep(5)
+
+                callback(device_id, 50, "YouTube Ï¥àÍ∏∞??Ï§?..")
+                self._reset_youtube_thread(device_id)
+
+                callback(device_id, 100, "Î≥µÍµ¨ ?ÑÎ£å")
+
+        except Exception as e:
+            callback(device_id, 100, f"Î≥µÍµ¨ ?§Ìå®: {e}")
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("ERROR", f"Î≥µÍµ¨ ?§Ìå®: {e}", device_id)
+
+    def stop_recovery(self):
+        """Î≥µÍµ¨ Ï§ëÏ?"""
+        # TODO: Î≥µÍµ¨ ?§Î†à??Ï§ëÏ? Î°úÏßÅ
+        if hasattr(self.main_window, 'logs_panel'):
+            self.main_window.logs_panel.add_log("WARNING", "Î≥µÍµ¨ Ï§ëÏ? ?îÏ≤≠")
+
+    def quick_reset_youtube(self, device_ids: List[str]):
+        """YouTubeÎß?Îπ†Î•¥Í≤?Ï¥àÍ∏∞??""
+        self.reset_youtube(device_ids)
+
+    def change_ip_only(self, device_ids: List[str]):
+        """NekoBox IPÎß?Î≥ÄÍ≤?""
+        for device_id in device_ids:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("WARNING", f"IP Î≥ÄÍ≤?Í∏∞Îä• ÎØ∏Íµ¨??, device_id)
+
+    def pause_devices(self, device_ids: List[str]):
+        """?îÎ∞î?¥Ïä§ ?ºÏãú?ïÏ?"""
+        for device_id in device_ids:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("INFO", f"?îÎ∞î?¥Ïä§ ?ºÏãú?ïÏ?", device_id)
+
+    def restart_devices(self, device_ids: List[str]):
+        """?îÎ∞î?¥Ïä§ ?¨Ïãú??""
+        for device_id in device_ids:
+            if hasattr(self.main_window, 'logs_panel'):
+                self.main_window.logs_panel.add_log("INFO", f"?îÎ∞î?¥Ïä§ ?¨Ïãú??, device_id)
+
+    # ========== Î°úÍ∑∏ Í¥ÄÎ¶?==========
+
+    def get_logs(self) -> List[Dict]:
+        """Î°úÍ∑∏ Í∞Ä?∏Ïò§Í∏?""
+        # TODO: Î°úÍ∑∏ ?åÏùº?êÏÑú ?ΩÍ∏∞
+        return []
+
+    # ========== ?§Ï†ï Í¥ÄÎ¶?==========
+
+    def load_settings(self) -> Dict:
+        """?§Ï†ï Î°úÎìú"""
+        settings_file = Path("config/gui_settings.json")
+        if settings_file.exists():
+            try:
+                with open(settings_file, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception:
+                pass
+        return self._load_default_settings()
+
+    def save_settings(self, settings: Dict) -> bool:
+        """?§Ï†ï ?Ä??""
+        settings_file = Path("config/gui_settings.json")
+        settings_file.parent.mkdir(exist_ok=True)
+
+        try:
+            with open(settings_file, "w", encoding="utf-8") as f:
+                json.dump(settings, f, indent=2, ensure_ascii=False)
+            self.settings = settings
+            return True
+        except Exception as e:
+            print(f"Failed to save settings: {e}")
+            return False
+
+    def apply_settings(self, settings: Dict):
+        """?§Ï†ï ?ÅÏö© (?Ä???ÜÏù¥)"""
+        self.settings = settings
+
+    def get_default_settings(self) -> Dict:
+        """Í∏∞Î≥∏ ?§Ï†ï Î∞òÌôò"""
+        return self._load_default_settings()
+
+    def _load_default_settings(self) -> Dict:
+        """Í∏∞Î≥∏ ?§Ï†ï Î°úÎìú"""
+        return {
+            # Î≥µÍµ¨ ?úÏä§??
+            "auto_recovery": True,
+            "immediate_recovery": True,
+            "retry_count": 3,
+            "recovery_fail_action": "Level 4Î°??ÑÌôò",
+            "youtube_reset_wait": 5,
+
+            # ?åÎ¶º
+            "system_notification": True,
+            "sound_notification": True,
+            "telegram_notification": False,
+            "telegram_token": "",
+            "telegram_chat_id": "",
+            "kakao_notification": False,
+
+            # ?ëÏóÖ
+            "task_delay": 30,
+            "max_concurrent": 16,
+            "task_timeout": 120,
+            "error_action": "?¨Ïãú??,
+
+            # ?§Ìä∏?åÌÅ¨
+            "ip_reuse_delay": 10,
+            "vpn_timeout": 30,
+            "network_check_interval": 60,
+
+            # Í≥†Í∏â
+            "debug_mode": False,
+            "save_screenshot": True,
+            "adb_timeout": 10,
+            "ui_retry": 2
+        }

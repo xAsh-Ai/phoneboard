@@ -1,0 +1,66 @@
+{
+  "strategy": "device_affinity",
+  "exhaustion_policy": "queue",
+  "low_pool_threshold": 0.2,
+  "metrics_enabled": true,
+  "monitoring": {
+    "enabled": true,
+    "check_interval_seconds": 30,
+    "alert_cooldown_seconds": 300,
+    "history_size": 100
+  },
+  "alert_thresholds": {
+    "low_pool_percentage": 0.2,
+    "high_utilization_percentage": 0.8,
+    "high_blacklist_percentage": 0.3
+  },
+  "stale_lock_timeout_seconds": 300,
+  "assignment_strategies": {
+    "round_robin": {
+      "description": "Rotate through available accounts sequentially",
+      "use_when": "Maximum account distribution across devices"
+    },
+    "direct_mapping": {
+      "description": "CSV accountId must match Google account email",
+      "use_when": "CSV has actual Google account emails",
+      "requires": "CSV accountId = Google email"
+    },
+    "device_affinity": {
+      "description": "Prefer account already assigned to device",
+      "use_when": "Minimize re-login overhead (recommended)",
+      "fallback": "round_robin"
+    },
+    "least_used": {
+      "description": "Assign account with lowest usage count",
+      "use_when": "Balance load evenly across accounts",
+      "requires": "metrics_enabled = true"
+    }
+  },
+  "exhaustion_policies": {
+    "queue": {
+      "description": "Queue task and retry later",
+      "action": "Task requeued for later execution"
+    },
+    "reject": {
+      "description": "Reject task immediately with error",
+      "action": "Task fails with pool exhaustion error"
+    },
+    "wait": {
+      "description": "Block until account becomes available",
+      "action": "Wait up to 5 minutes for available account",
+      "timeout_seconds": 300
+    },
+    "alert": {
+      "description": "Alert operator but continue",
+      "action": "Log critical alert and fail task"
+    }
+  },
+  "comments": {
+    "strategy": "Recommended: device_affinity for minimum re-logins",
+    "exhaustion_policy": "Recommended: queue for graceful degradation",
+    "low_pool_threshold": "Alert when available accounts < 20% of total",
+    "metrics_enabled": "Track account usage for least_used strategy",
+    "monitoring.check_interval": "Check pool health every 30 seconds",
+    "alert_cooldown": "Prevent alert spam (5 minutes between duplicate alerts)"
+  }
+}

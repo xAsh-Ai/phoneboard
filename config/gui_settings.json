@@ -1,0 +1,22 @@
+{
+  "auto_refresh_enabled": true,
+  "auto_scroll_logs": true,
+  "auto_recovery": true,
+  "detect_block": true,
+  "retry_count": 3,
+  "failure_action": "method_4",
+  "youtube_wait_time": 5,
+  "system_notify": true,
+  "sound_notify": true,
+  "task_delay": 30,
+  "max_concurrent_tasks": 16,
+  "task_timeout": 120,
+  "error_action": "recovery",
+  "ip_reuse_delay": 10,
+  "vpn_timeout": 30,
+  "network_check_interval": 60,
+  "debug_mode": false,
+  "screenshot_on_error": true,
+  "adb_timeout": 10,
+  "ui_automator_retry": 2
+}
